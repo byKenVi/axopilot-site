@@ -88,7 +88,7 @@ Le client reçoit un courriel personnalisé qui présente son interlocuteur, les
 
 ### 6. Le questionnaire d'accueil
 
-Objectifs, public cible, concurrents, ton de marque : les réponses du formulaire (Tally, Typeform, Google Forms) sont classées automatiquement dans le dossier client et résumées dans la fiche CRM. **Automatisable à 100 %.**
+Objectifs, public cible, concurrents, ton de marque : les réponses du formulaire (Tally, Typeform, Google Forms) sont classées automatiquement dans le dossier client et résumées dans la fiche CRM. **Automatisable à 100 %.** Pour chaque nouveau projet ensuite, un [formulaire de brief client](/blogue/brief-client-agence/) reprend ces réponses sans les redemander.
 
 ### 7. La collecte des accès
 

@@ -87,7 +87,7 @@ Inutile d'installer un nouveau logiciel ou de surveiller l'équipe à la minute 
 3. **Calculez la part de chaque catégorie** dans le temps total, par personne et pour l'agence.
 4. **Repérez les tâches répétitives** : celles qui se font de la même façon pour chaque client.
 
-En général, trois ou quatre tâches représentent à elles seules la majorité du temps non facturé. Ce sont celles-là qu'il faut traiter en premier.
+En général, trois ou quatre tâches représentent à elles seules la majorité du temps non facturé. Ce sont celles-là qu'il faut traiter en premier. Pour que ces deux semaines donnent des chiffres fiables, voyez comment [faire remplir les feuilles de temps sans jouer à la police](/blogue/feuille-de-temps-agence/).
 
 ## 6 façons de réduire les heures non facturables
 
