@@ -1,39 +1,42 @@
 ---
 // Démonstration illustrative (données fictives).
-// À FINALISER : le scénario définitif dépend de l'étude des logiciels de gestion
-// (fil « Valider la niche gestion immobilière »). Celui-ci, une approbation de
-// dépense au-delà d'un seuil, est un exemple provisoire de workflow d'approbation.
+// Scénario B « entre les outils » recommandé par l'étude des logiciels de gestion
+// (30 nov. 2026). Choix final prévu le 19 déc. selon les réponses des prospects.
+// Ne jamais montrer : réception d'appels 24/7, chatbot locataire, tri des demandes
+// d'entretien, sélection des locataires, perception des loyers (déjà couverts).
 import { ui, type Lang } from '../i18n';
 interface Props { lang: Lang; showTodo?: boolean }
-const { lang, showTodo = true } = Astro.props;
+const { lang, showTodo = false } = Astro.props;
 const d = {
   fr: {
-    title: 'Exemple : approbation d’une dépense au-delà d’un seuil',
+    title: 'Exemple : une demande qui traverse vos outils, du courriel au locataire',
     steps: [
-      ['Déclencheur', 'Soumission reçue', 'Un fournisseur envoie une soumission par courriel pour l’immeuble fictif « 1250, rue Exemple ».', 'Plomberie Démo inc.\nMontant : 2 840 $\nImmeuble : 1250 Exemple'],
-      ['Lecture', 'Informations extraites', 'Montant, immeuble et fournisseur sont lus et comparés au seuil d’approbation défini par la société.', 'Seuil : 1 500 $\n→ approbation requise'],
-      ['Approbation', 'Demande envoyée', 'Le propriétaire reçoit un résumé avec deux boutons. Sans réponse en 48 h, une relance part seule.', 'Approuver · Refuser\nRelance : +48 h'],
-      ['Mise à jour', 'Tout le monde est informé', 'La décision est inscrite là où l’équipe travaille et le gestionnaire reçoit un avis.', 'Statut : approuvé\nAvis : gestionnaire'],
+      ['Réception', 'Demande reçue', 'Un locataire de l’immeuble fictif « 1250, rue Exemple » écrit par courriel ou par votre formulaire web.', 'De : locataire, app. 4\nObjet : fuite sous l’évier'],
+      ['Registre', 'Demande consignée', 'La demande est inscrite dans un registre avec l’immeuble, le logement et un statut. Personne ne la retape.', 'Statut : ouverte\nResponsable : gestionnaire'],
+      ['Fournisseur', 'Relances automatiques', 'Le fournisseur est relancé pour la soumission, la date, puis la confirmation de fin des travaux.', 'Plomberie Démo inc.\nSoumission : 2 840 $'],
+      ['Approbation', 'Le propriétaire décide', 'Au-delà du seuil fixé par la société, le propriétaire ou le conseil reçoit un résumé et approuve par un lien. Relance seule après 48 h.', 'Seuil : 1 500 $\nApprouver · Refuser'],
+      ['Suivi', 'Locataire informé', 'Le locataire reçoit la date d’intervention et le registre se met à jour.', 'Statut : planifiée\nAvis : locataire'],
     ],
-    note: 'Les outils réellement utilisés (logiciel de gestion, courriel, CRM) et le niveau d’accès sont vérifiés avant de proposer ce type d’automatisation.',
-    todo: 'À FINALISER : scénario de démo à choisir d’après l’étude des logiciels de gestion et les problèmes confirmés par des prospects.',
+    note: 'Société et données fictives. Le branchement à votre logiciel de gestion n’est pas présumé : l’accès (API, exports, intégrations) dépend de votre abonnement et se vérifie avec vous, client par client.',
+    todo: 'Scénario provisoire : choix final prévu le 19 décembre selon les réponses des prospects.',
   },
   en: {
-    title: 'Example: approving an expense above a threshold',
+    title: 'Example: a request travelling across your tools, from email to tenant',
     steps: [
-      ['Trigger', 'Quote received', 'A vendor emails a quote for the fictional building “1250 Example St.”', 'Demo Plumbing Inc.\nAmount: $2,840\nBuilding: 1250 Example'],
-      ['Reading', 'Details extracted', 'Amount, building and vendor are read and compared to the company’s approval threshold.', 'Threshold: $1,500\n→ approval required'],
-      ['Approval', 'Request sent', 'The owner receives a summary with two buttons. With no answer in 48 h, a reminder goes out on its own.', 'Approve · Decline\nReminder: +48 h'],
-      ['Update', 'Everyone is informed', 'The decision is recorded where the team works and the manager is notified.', 'Status: approved\nNotice: manager'],
+      ['Intake', 'Request received', 'A tenant of the fictional building “1250 Example St.” writes by email or through your web form.', 'From: tenant, unit 4\nSubject: leak under sink'],
+      ['Register', 'Request logged', 'The request is logged in a register with building, unit and status. Nobody retypes it.', 'Status: open\nOwner: manager'],
+      ['Vendor', 'Automatic follow-ups', 'The contractor is chased for the quote, the date, then the completion confirmation.', 'Demo Plumbing Inc.\nQuote: $2,840'],
+      ['Approval', 'The owner decides', 'Above the company’s threshold, the owner or board gets a summary and approves through a link. Reminder after 48 h.', 'Threshold: $1,500\nApprove · Decline'],
+      ['Follow-through', 'Tenant informed', 'The tenant gets the visit date and the register updates.', 'Status: scheduled\nNotice: tenant'],
     ],
-    note: 'The tools actually in use (property software, email, CRM) and the access level are checked before proposing this kind of automation.',
-    todo: 'TO FINALIZE: demo scenario to be chosen from the property software study and problems confirmed by prospects.',
+    note: 'Fictional company and data. Connection to your property software is not assumed: access (API, exports, integrations) depends on your plan and is checked with you, client by client.',
+    todo: 'Provisional scenario: final choice planned for December 19 based on prospect replies.',
   },
 }[lang];
 ---
 <figure class="demo" style="margin:0">
   <div class="demo-bar"><b>{d.title}</b><span class="tag tag-ill">{ui[lang].illustrative}</span></div>
-  <div class="demo-body">
+  <div class="demo-body demo-5">
     {d.steps.map(([k, t, p, c]) => (
       <div class="demo-step"><span class="k">{k}</span><b>{t}</b><p>{p}</p><code>{c}</code></div>
     ))}
