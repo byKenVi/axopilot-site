@@ -1,0 +1,40 @@
+---
+import { routes, type Lang } from '../i18n';
+import { SITE } from '../consts';
+interface Props { lang: Lang; title?: string; lead?: string }
+const { lang } = Astro.props;
+const d = {
+  fr: {
+    eyebrow: 'Prochaine étape',
+    title: 'Parlons des tâches qui reviennent <em>chaque semaine</em> chez vous.',
+    lead: "30 minutes pour comprendre vos logiciels, repérer ce qui reste manuel et voir si une automatisation vaut la peine. Si ce n'est pas le cas, on vous le dit.",
+    cta: 'Réserver un appel',
+    alt: 'Ou écrivez-nous',
+    note: 'Gratuit et sans engagement · en français ou en anglais',
+  },
+  en: {
+    eyebrow: 'Next step',
+    title: 'Let’s talk about the tasks that come back <em>every week</em>.',
+    lead: 'A 30-minute call to understand your software, spot what is still manual and see whether automation is worth it. If it isn’t, we’ll tell you.',
+    cta: 'Book a call',
+    alt: 'Or email us',
+    note: 'Free, no commitment · in English or French',
+  },
+}[lang];
+const title = Astro.props.title ?? d.title;
+const lead = Astro.props.lead ?? d.lead;
+---
+<section class="section band-ink">
+  <div class="container cta-band">
+    <div>
+      <div class="eyebrow">{d.eyebrow}</div>
+      <h2 class="h2" style="margin-top:18px" set:html={title} />
+      <p class="lead">{lead}</p>
+    </div>
+    <div class="cta-side">
+      <a class="btn btn-primary btn-lg" href={routes.book[lang]}>{d.cta} <span class="arr" aria-hidden="true">→</span></a>
+      <a class="link" style="color:#fff" href={`mailto:${SITE.email}`}>{d.alt} : {SITE.email}</a>
+      <span class="small">{d.note}</span>
+    </div>
+  </div>
+</section>

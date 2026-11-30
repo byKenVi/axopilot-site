@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../consts';
+import { routes, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+---
+<Base lang={lang} page="legal" title={fr ? 'Mentions légales' : 'Legal notice'} description={fr ? "Informations légales sur l'éditeur et l'hébergeur du site axiopilot.com." : 'Legal information about the publisher and host of axiopilot.com.'}>
+  <section class="wrap page-head">
+    <div class="eyebrow">{fr ? 'Informations' : 'Information'}</div>
+    <h1>{fr ? 'Mentions légales' : 'Legal notice'}</h1>
+  </section>
+  <section class="wrap prose">
+    {fr ? <>
+      <h2>Éditeur du site</h2>
+      <p>AxioPilot<br>Adresse postale : {SITE.postal}<br>Courriel : <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <h2>Hébergement</h2>
+      <p>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis.</p>
+      <h2>Exemples et démonstrations</h2>
+      <p>Les exemples, captures et démonstrations présentés sur ce site sont illustratifs et utilisent des données fictives. Ils ne décrivent pas un client réel.</p>
+      <h2>Marques</h2>
+      <p>Les marques citées (Yardi, Buildium, AppFolio, Rent Manager, Make, Zapier, n8n et autres) appartiennent à leurs propriétaires respectifs. Leur mention ne signifie ni partenariat ni intégration officielle.</p>
+      <h2>Propriété intellectuelle</h2>
+      <p>Les textes, le logo et les visuels de ce site appartiennent à AxioPilot. Toute reproduction sans autorisation écrite est interdite.</p>
+      <h2>Renseignements personnels</h2>
+      <p>Consultez notre <a href={routes.privacy.fr}>politique de confidentialité</a>.</p>
+    </> : <>
+      <h2>Publisher</h2>
+      <p>AxioPilot<br>Mailing address: {SITE.postal.replace('Bénin', 'Benin')}<br>Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <h2>Hosting</h2>
+      <p>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, United States.</p>
+      <h2>Examples and demos</h2>
+      <p>The examples, screenshots and demos on this site are illustrative and use fictional data. They do not describe a real client.</p>
+      <h2>Trademarks</h2>
+      <p>Trademarks mentioned (Yardi, Buildium, AppFolio, Rent Manager, Make, Zapier, n8n and others) belong to their respective owners. Mentioning them implies no partnership or official integration.</p>
+      <h2>Intellectual property</h2>
+      <p>The text, logo and visuals on this site belong to AxioPilot. Reproduction without written permission is prohibited.</p>
+      <h2>Personal information</h2>
+      <p>See our <a href={routes.privacy.en}>privacy policy</a>.</p>
+    </>}
+  </section>
+</Base>

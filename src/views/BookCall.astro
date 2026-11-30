@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, bookingHref } from '../consts';
+import { routes, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = {
+  fr: {
+    title: 'Réserver un appel',
+    desc: 'Réservez un appel découverte de 30 minutes avec AxioPilot pour repérer les tâches manuelles de votre société de gestion immobilière.',
+    eyebrow: 'Appel découverte',
+    h1: 'Réservez 30 minutes pour parler de vos tâches manuelles.',
+    lead: 'Gratuit et sans engagement. Choisissez un créneau dans l’agenda : vous recevez une invitation avec le lien de visioconférence.',
+    cta: 'Choisir un créneau', alt: 'Aucun créneau ne vous convient ? Écrivez à',
+    agendaT: 'Ce qu’on couvre en 30 minutes',
+    agenda: [
+      ['5 min', 'Votre société', 'Nombre de portes ou d’immeubles, équipe, rôles.'],
+      ['10 min', 'Vos outils', 'Logiciel de gestion, CRM, comptabilité, courriel : qui fait quoi, où.'],
+      ['10 min', 'Les tâches qui reviennent', 'Où le travail redevient manuel, et combien de temps ça prend selon vous.'],
+      ['5 min', 'La suite', 'Si une automatisation vaut la peine : la prochaine étape. Sinon, on vous le dit.'],
+    ],
+    prepT: 'Pour gagner du temps',
+    prep: ['Le nom de votre logiciel de gestion et, si possible, votre forfait.', 'Une ou deux tâches qui agacent votre équipe chaque semaine.', 'Les autres outils qui touchent à ce processus.'],
+    whoT: 'Avec qui vous parlez',
+    who: 'Kevin, fondateur d’AxioPilot. Il mène l’appel, le diagnostic et la mise en place. En français ou en anglais, aux heures de Montréal.',
+  },
+  en: {
+    title: 'Book a call',
+    desc: 'Book a free 30-minute discovery call with AxioPilot to identify the manual tasks in your property management company.',
+    eyebrow: 'Discovery call',
+    h1: 'Book 30 minutes to talk about your manual tasks.',
+    lead: 'Free, no commitment. Pick a time in the calendar: you’ll receive an invite with the video call link.',
+    cta: 'Pick a time', alt: 'No time works for you? Email',
+    agendaT: 'What we cover in 30 minutes',
+    agenda: [
+      ['5 min', 'Your company', 'Number of units or buildings, team, roles.'],
+      ['10 min', 'Your tools', 'Property software, CRM, accounting, email: who does what, where.'],
+      ['10 min', 'Recurring tasks', 'Where work turns manual again, and how long it takes according to you.'],
+      ['5 min', 'Next steps', 'If automation is worth it: the next step. If not, we’ll tell you.'],
+    ],
+    prepT: 'To save time',
+    prep: ['The name of your property software and, if possible, your plan.', 'One or two tasks that frustrate your team every week.', 'The other tools involved in that process.'],
+    whoT: 'Who you’ll talk to',
+    who: 'Kevin, AxioPilot’s founder. He leads the call, the diagnosis and the implementation. In English or French, on Eastern Time.',
+  },
+}[lang];
+---
+<Base lang={lang} page="book" title={d.title} description={d.desc}>
+  <section class="page-hero">
+    <div class="container about-grid" style="align-items:end">
+      <div>
+        <div class="eyebrow">{d.eyebrow}</div>
+        <h1 class="h1" style="margin-top:22px">{d.h1}</h1>
+      </div>
+      <div class="stack">
+        <p class="lead">{d.lead}</p>
+        <div><a class="btn btn-primary btn-lg" href={bookingHref} target="_blank" rel="noopener">{d.cta} <span class="arr" aria-hidden="true">→</span></a></div>
+        <p class="small">{d.alt} <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div>
+        <h2 class="h2" style="font-size:clamp(28px,3vw,38px)">{d.agendaT}</h2>
+      </div>
+      <ul class="facts">
+        {d.agenda.map(([k, t, p]) => <li><span class="k">{k}</span><span><b>{t}</b><br><span class="muted">{p}</span></span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container grid g2" style="gap:24px">
+      <div class="card"><h3>{d.prepT}</h3><ul class="muted" style="margin:0;padding-left:18px">{d.prep.map((x) => <li style="margin-bottom:6px">{x}</li>)}</ul></div>
+      <div class="card"><h3>{d.whoT}</h3><p>{d.who}</p><p><a class="link" href={routes.about[lang]}>{lang === 'fr' ? 'À propos d’AxioPilot' : 'About AxioPilot'} →</a></p></div>
+    </div>
+  </section>
+</Base>

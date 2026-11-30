@@ -3,8 +3,12 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../consts';
+import { routes, ui, type Lang, type PageKey } from '../i18n';
 
 interface Props {
+  lang?: Lang;
+  /** Clé de la page dans src/i18n.ts : sert au sélecteur de langue et aux balises hreflang. */
+  page?: PageKey;
   title?: string;
   description?: string;
   type?: 'website' | 'article';
@@ -12,10 +16,13 @@ interface Props {
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { title, description = SITE.description, type = 'website', image = '/og-image.png', noindex = false, jsonLd } = Astro.props;
-const fullTitle = title ? `${title} | AxioPilot` : SITE.title;
+const { lang = 'fr', page, title, description = SITE.description[lang], type = 'website', image = '/og-image.png', noindex = false, jsonLd } = Astro.props;
+const t = ui[lang];
+const fullTitle = title ? `${title} | AxioPilot` : SITE.title[lang];
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
+// Pages qui existent dans les deux langues : on déclare l'équivalent (hreflang).
+const bilingual = page && page !== 'blog';
 const org = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -23,15 +30,15 @@ const org = {
   url: SITE.url,
   logo: `${SITE.url}/logo-axiopilot.png`,
   email: SITE.email,
-  description: SITE.description,
-  areaServed: [{ '@type': 'AdministrativeArea', name: 'Québec' }, { '@type': 'Country', name: 'Canada' }],
-  availableLanguage: 'fr',
-  slogan: 'Automatiser · Simplifier · Accélérer',
+  description: SITE.description[lang],
+  areaServed: [{ '@type': 'Country', name: 'Canada' }],
+  availableLanguage: ['fr', 'en'],
+  knowsAbout: ['Property management', 'Workflow automation', 'CRM automation', 'Software integration'],
 };
 const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---
 <!doctype html>
-<html lang="fr-CA">
+<html lang={t.locale}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -39,13 +46,18 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
   {noindex && <meta name="robots" content="noindex">}
-  <meta name="theme-color" content="#F6F7FB">
+  {bilingual && <>
+    <link rel="alternate" hreflang="fr-CA" href={new URL(routes[page].fr, SITE.url).href}>
+    <link rel="alternate" hreflang="en-CA" href={new URL(routes[page].en, SITE.url).href}>
+    <link rel="alternate" hreflang="x-default" href={new URL(routes[page].fr, SITE.url).href}>
+  </>}
+  <meta name="theme-color" content="#F5F4EF">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="sitemap" href="/sitemap-index.xml">
-  <link rel="alternate" type="application/rss+xml" title="Blogue AxioPilot" href="/rss.xml">
+  {lang === 'fr' && <link rel="alternate" type="application/rss+xml" title="Blogue AxioPilot" href="/rss.xml">}
   <meta property="og:type" content={type}>
-  <meta property="og:locale" content="fr_CA">
+  <meta property="og:locale" content={t.og}>
   <meta property="og:site_name" content="AxioPilot">
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={description}>
@@ -54,14 +66,15 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
 <body>
-  <Header />
-  <main id="top">
+  <a class="skip" href="#contenu">{lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>
+  <Header lang={lang} page={page} />
+  <main id="contenu">
     <slot />
   </main>
-  <Footer />
+  <Footer lang={lang} />
 </body>
 </html>

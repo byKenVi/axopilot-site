@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { bookingHref } from '../consts';
+import { routes, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = lang === 'fr'
+  ? { title: 'Message envoyé', h1: 'Merci, votre message est bien parti.', lead: 'On vous répond sous un jour ouvrable. Si c’est plus simple, réservez directement un appel.', cta: 'Réserver un appel', back: 'Retour à l’accueil' }
+  : { title: 'Message sent', h1: 'Thank you, your message is on its way.', lead: 'We’ll reply within one business day. If it’s easier, book a call directly.', cta: 'Book a call', back: 'Back to home' };
+---
+<Base lang={lang} page="thanks" title={d.title} noindex>
+  <section class="page-hero" style="border-bottom:0;padding-bottom:120px">
+    <div class="container">
+      <h1 class="h1">{d.h1}</h1>
+      <p class="lead">{d.lead}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={bookingHref} target="_blank" rel="noopener">{d.cta}</a>
+        <a class="btn btn-ghost" href={routes.home[lang]}>{d.back}</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,64 @@
+---
+// Visuel du héros : les jonctions entre outils où le travail redevient manuel.
+// Volontairement générique (pas un scénario précis) tant que l'étude des logiciels
+// de gestion n'a pas validé les problèmes réels. Toujours marqué « illustratif ».
+import { ui, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = {
+  fr: {
+    title: 'Où le travail redevient manuel',
+    before: 'Aujourd’hui', after: 'Après',
+    rows: [
+      ['Courriel → logiciel de gestion', 'Une demande reçue par courriel est retapée dans le logiciel.', 'Retranscrite à la main', 'Créée automatiquement'],
+      ['Logiciel de gestion → comptabilité', 'Les mêmes données saisies deux fois.', 'Double saisie', 'Synchronisée'],
+      ['Gestionnaire → fournisseur', 'Soumissions, dates, factures : on relance par courriel.', 'Relances manuelles', 'Relances planifiées'],
+      ['Plusieurs sources → rapport', 'Le rapport au propriétaire est monté à la main.', 'Copier-coller', 'Généré'],
+    ],
+    foot: 'Questions à vérifier avec vous, pas des constats.',
+    manual: 'manuel', auto: 'automatisé',
+  },
+  en: {
+    title: 'Where work turns manual again',
+    before: 'Today', after: 'After',
+    rows: [
+      ['Email → property software', 'A request received by email is retyped into the software.', 'Retyped by hand', 'Created automatically'],
+      ['Property software → accounting', 'The same data entered twice.', 'Double entry', 'Synced'],
+      ['Manager → vendor', 'Quotes, dates, invoices: chased by email.', 'Manual follow-ups', 'Scheduled follow-ups'],
+      ['Several sources → report', 'The owner report is assembled by hand.', 'Copy and paste', 'Generated'],
+    ],
+    foot: 'Questions to check with you, not findings.',
+    manual: 'manual', auto: 'automated',
+  },
+}[lang];
+---
+<figure class="flow" style="margin:0" data-flow>
+  <div class="flow-head">
+    <b>{d.title}</b>
+    <div class="flow-toggle" role="group" aria-label={`${d.before} / ${d.after}`}>
+      <button type="button" aria-pressed="true" data-v="before">{d.before}</button>
+      <button type="button" aria-pressed="false" data-v="after">{d.after}</button>
+    </div>
+  </div>
+  <ol class="flow-list">
+    {d.rows.map(([k, s, b, a]) => (
+      <li>
+        <span class="what"><b>{k}</b><small>{s}</small></span>
+        <span>
+          <span class="tag tag-manual before">{b}</span>
+          <span class="tag tag-auto after">{a}</span>
+        </span>
+      </li>
+    ))}
+  </ol>
+  <figcaption class="flow-foot"><span>{d.foot}</span><span class="tag tag-ill">{ui[lang].illustrative}</span></figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-flow]').forEach((card) => {
+    const btns = card.querySelectorAll<HTMLButtonElement>('.flow-toggle button');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      card.classList.toggle('is-after', b.dataset.v === 'after');
+    }));
+  });
+</script>

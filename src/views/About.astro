@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang; showTodo?: boolean }
+const { lang, showTodo = true } = Astro.props;
+const d = {
+  fr: {
+    title: 'À propos',
+    desc: 'AxioPilot automatise les tâches manuelles des sociétés de gestion immobilière, en complément de leurs logiciels. Fondée par Kevin, qui construit et automatise des CRM et des flux de travail.',
+    eyebrow: 'À propos',
+    h1: 'Un spécialiste de l’automatisation, concentré sur la gestion immobilière.',
+    lead: 'AxioPilot ne vend pas de l’intelligence artificielle pour le principe. Elle supprime des tâches manuelles et améliore des processus concrets, en travaillant avec les outils que vous utilisez déjà.',
+    whyT: 'Pourquoi la gestion immobilière',
+    why: [
+      'Les sociétés de gestion immobilière travaillent avec beaucoup d’intervenants : propriétaires, locataires, fournisseurs, équipes internes. Chaque échange passe par un outil différent.',
+      'Les logiciels spécialisés couvrent une grande partie du travail. <strong>Ce qui reste se situe souvent entre les outils</strong> : une information à retaper, une relance à écrire, un rapport à assembler. C’est là qu’on intervient.',
+    ],
+    kevinT: 'Le fondateur',
+    kevin: [
+      '<strong>Kevin</strong>, fondateur d’AxioPilot, construit et automatise des CRM et des flux de travail : synchronisation de données, statuts, relances, rapports.',
+      'Il mène lui-même chaque appel, chaque diagnostic et chaque mise en place : vous parlez à la personne qui construit.',
+    ],
+    todo: 'À COMPLÉTER PAR KEVIN : 2 ou 3 faits vérifiables sur ton parcours CRM (types d’entreprises, outils, nombre de projets). Pas de chiffres inventés.',
+    factsT: 'En bref',
+    facts: [
+      ['Spécialité', 'Automatisation des tâches manuelles en gestion immobilière'],
+      ['Outils', 'Make, Zapier, n8n, API, CRM'],
+      ['Langues', 'Français et anglais'],
+      ['Fonctionnement', 'À distance, aux heures de Montréal (HNE)'],
+      ['Marché', 'Québec et reste du Canada'],
+      ['Contact', 'kevin@axiopilot.com'],
+    ],
+  },
+  en: {
+    title: 'About',
+    desc: 'AxioPilot automates manual work for property management companies, alongside their existing software. Founded by Kevin, who builds and automates CRMs and workflows.',
+    eyebrow: 'About',
+    h1: 'An automation specialist, focused on property management.',
+    lead: 'AxioPilot doesn’t sell AI for its own sake. It removes manual tasks and improves concrete processes, working with the tools you already use.',
+    whyT: 'Why property management',
+    why: [
+      'Property management companies work with many parties: owners, tenants, vendors, internal teams. Each exchange runs through a different tool.',
+      'Specialized software covers a large share of the work. <strong>What remains often sits between the tools</strong>: information to retype, a reminder to write, a report to assemble. That’s where we come in.',
+    ],
+    kevinT: 'The founder',
+    kevin: [
+      '<strong>Kevin</strong>, AxioPilot’s founder, builds and automates CRMs and workflows: data sync, statuses, reminders, reports.',
+      'He personally leads every call, diagnosis and implementation: you talk to the person who builds.',
+    ],
+    todo: 'TO COMPLETE BY KEVIN: 2 or 3 verifiable facts about your CRM background (types of companies, tools, number of projects). No invented figures.',
+    factsT: 'At a glance',
+    facts: [
+      ['Focus', 'Automating manual work in property management'],
+      ['Tools', 'Make, Zapier, n8n, APIs, CRMs'],
+      ['Languages', 'English and French'],
+      ['How we work', 'Remotely, on Eastern Time (Montreal)'],
+      ['Market', 'Quebec and the rest of Canada'],
+      ['Contact', 'kevin@axiopilot.com'],
+    ],
+  },
+}[lang];
+---
+<Base lang={lang} page="about" title={d.title} description={d.desc}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">{d.eyebrow}</div>
+      <h1 class="h1" style="margin-top:22px;max-width:20ch">{d.h1}</h1>
+      <p class="lead">{d.lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <h2 class="h2" style="font-size:clamp(28px,3vw,38px)">{d.whyT}</h2>
+      <div class="stack">{d.why.map((p) => <p class="lead" set:html={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container about-grid">
+      <div class="stack">
+        <h2 class="h2" style="font-size:clamp(28px,3vw,38px)">{d.kevinT}</h2>
+        {d.kevin.map((p) => <p set:html={p} />)}
+        {showTodo && <p class="placeholder">{d.todo}</p>}
+      </div>
+      <div>
+        <h3 style="margin-bottom:14px">{d.factsT}</h3>
+        <ul class="facts">{d.facts.map(([k, v]) => <li><span class="k">{k}</span><span>{v}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
