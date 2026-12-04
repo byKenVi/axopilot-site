@@ -1,0 +1,42 @@
+---
+// Schéma qui se dessine au défilement : vos outils → AxioPilot → ce qui se fait seul.
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const ins = fr ? ['Courriels et formulaires', 'Logiciel de gestion', 'CRM', 'Comptabilité'] : ['Emails and forms', 'Property software', 'CRM', 'Accounting'];
+const outs = fr ? ['Demande créée', 'Fournisseur relancé', 'Approbation reçue', 'Rapport prêt'] : ['Request created', 'Vendor chased', 'Approval received', 'Report ready'];
+const ys = [50, 150, 250, 350];
+const hub = { x: 550, y: 200 };
+---
+<figure class="flowmap-wrap" style="margin:0">
+  <svg class="flowmap flowmap-desk" data-draw viewBox="0 0 1100 400" role="img" aria-label={fr ? 'Vos outils reliés par AxioPilot à des tâches qui se font seules' : 'Your tools connected by AxioPilot to tasks that run on their own'}>
+    <text class="lbl-k" x="0" y="14">{fr ? 'VOS OUTILS ACTUELS' : 'YOUR CURRENT TOOLS'}</text>
+    <text class="lbl-k" x="1100" y="14" text-anchor="end">{fr ? 'CE QUI SE FAIT SEUL' : 'WHAT RUNS ON ITS OWN'}</text>
+    {ys.map((y, i) => <path id={`wi${i}`} class="wire in" d={`M240 ${y} C 390 ${y}, 400 ${hub.y}, ${hub.x - 78} ${hub.y}`} />)}
+    {ys.map((y, i) => <path id={`wo${i}`} class="wire out" d={`M${hub.x + 78} ${hub.y} C 700 ${hub.y}, 710 ${y}, 860 ${y}`} />)}
+    {ys.map((y, i) => (
+      <g class="node-in">
+        <rect x="0" y={y - 24} width="240" height="48" rx="24" fill="var(--surface)" stroke="var(--line-strong)" />
+        <circle cx="26" cy={y} r="5" fill="#C9CFE6" />
+        <text x="42" y={y + 5}>{ins[i]}</text>
+      </g>
+    ))}
+    <g class="hub">
+      <circle cx={hub.x} cy={hub.y} r="96" fill="rgba(22,56,240,.07)" />
+      <circle cx={hub.x} cy={hub.y} r="78" fill="var(--ink)" />
+      <text x={hub.x} y={hub.y - 2} text-anchor="middle" style="fill:#fff;font-size:19px;font-weight:600">AxioPilot</text>
+      <text x={hub.x} y={hub.y + 20} text-anchor="middle" class="lbl-k" style="fill:#9DB2FF">MAKE · N8N · API</text>
+    </g>
+    {ys.map((y, i) => (
+      <g class="node-out">
+        <rect x="860" y={y - 24} width="240" height="48" rx="24" fill="var(--blue)" />
+        <text x="884" y={y + 5} style="fill:#fff">✓ {outs[i]}</text>
+      </g>
+    ))}
+    {ys.map((_, i) => <circle class="pulse" data-path={`wo${i}`} r="5" fill="#6f8bff" />)}
+  </svg>
+  <div class="flowmap-mobile" style="gap:10px">
+    {ins.map((t, i) => <div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;padding:16px 18px"><span>{t}</span><span class="tag tag-auto">✓ {outs[i]}</span></div>)}
+  </div>
+</figure>

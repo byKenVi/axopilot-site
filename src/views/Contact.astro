@@ -1,0 +1,75 @@
+---
+// Formulaire traité par Netlify Forms (gratuit jusqu'à 100 envois/mois).
+// La détection des formulaires doit être activée une fois dans Netlify :
+// Project configuration > Forms > Enable form detection.
+import Base from '../layouts/Base.astro';
+import { SITE, bookingHref } from '../consts';
+import { routes, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = {
+  fr: {
+    title: 'Contact',
+    desc: 'Écrivez à AxioPilot ou réservez un appel pour parler des tâches manuelles de votre société de gestion immobilière.',
+    eyebrow: 'Contact',
+    h1: 'Écrivez-nous.',
+    lead: 'Une question, un processus à automatiser, une vérification sur votre logiciel ? Réponse sous un jour ouvrable.',
+    f: { name: 'Nom', company: 'Société', email: 'Courriel professionnel', software: 'Logiciel de gestion utilisé', softwarePh: 'Ex. : Yardi, Buildium, AppFolio, autre', msg: 'Message', msgPh: 'La tâche manuelle dont vous voulez parler', send: 'Envoyer', fine: 'Vos renseignements servent uniquement à vous répondre.', privacy: 'Politique de confidentialité', bot: 'Ne pas remplir' },
+    sideT: 'Autres moyens',
+    book: 'Réserver un appel de 30 min',
+    mail: 'Courriel',
+    hours: 'Heures de réponse : du lundi au vendredi, heures de Montréal (HNE).',
+  },
+  en: {
+    title: 'Contact',
+    desc: 'Email AxioPilot or book a call to talk about the manual work in your property management company.',
+    eyebrow: 'Contact',
+    h1: 'Get in touch.',
+    lead: 'A question, a process to automate, a check on your software? We reply within one business day.',
+    f: { name: 'Name', company: 'Company', email: 'Work email', software: 'Property software in use', softwarePh: 'E.g. Yardi, Buildium, AppFolio, other', msg: 'Message', msgPh: 'The manual task you’d like to discuss', send: 'Send', fine: 'Your information is only used to reply to you.', privacy: 'Privacy policy', bot: 'Do not fill' },
+    sideT: 'Other ways',
+    book: 'Book a 30-min call',
+    mail: 'Email',
+    hours: 'Reply hours: Monday to Friday, Eastern Time (Montreal).',
+  },
+}[lang];
+const formName = lang === 'fr' ? 'contact' : 'contact-en';
+---
+<Base lang={lang} page="contact" title={d.title} description={d.desc}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">{d.eyebrow}</div>
+      <h1 class="h1" style="margin-top:22px">{d.h1}</h1>
+      <p class="lead">{d.lead}</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:48px">
+    <div class="container about-grid" style="grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)">
+      <form class="form" name={formName} method="POST" action={routes.thanks[lang]} data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value={formName}>
+        <p class="hp"><label>{d.f.bot} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="row">
+          <label>{d.f.name}<input name="name" autocomplete="name" required></label>
+          <label>{d.f.company}<input name="company" autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label>{d.f.email}<input type="email" name="email" autocomplete="email" required></label>
+          <label>{d.f.software}<input name="software" placeholder={d.f.softwarePh}></label>
+        </div>
+        <label>{d.f.msg}<textarea name="message" placeholder={d.f.msgPh} required></textarea></label>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+          <p class="fine">{d.f.fine} <a href={routes.privacy[lang]}>{d.f.privacy}</a></p>
+          <button class="btn btn-primary" type="submit">{d.f.send} <span class="arr" aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <div class="stack" style="align-content:start">
+        <h2 class="h2" style="font-size:clamp(26px,2.6vw,34px)">{d.sideT}</h2>
+        <ul class="facts">
+          <li><span class="k">{lang === 'fr' ? 'Appel' : 'Call'}</span><a class="link" href={bookingHref} target="_blank" rel="noopener">{d.book}</a></li>
+          <li><span class="k">{d.mail}</span><a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        </ul>
+        <p class="small muted">{d.hours}</p>
+      </div>
+    </div>
+  </section>
+</Base>

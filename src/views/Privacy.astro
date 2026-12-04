@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../consts';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const mail = `mailto:${SITE.email}`;
+---
+<Base lang={lang} page="privacy" title={fr ? 'Politique de confidentialité' : 'Privacy policy'} description={fr ? 'Comment AxioPilot recueille, utilise et protège vos renseignements personnels, conformément à la Loi 25 du Québec.' : 'How AxioPilot collects, uses and protects your personal information under Quebec Law 25 and PIPEDA.'}>
+  <section class="wrap page-head">
+    <div class="eyebrow">{fr ? 'Loi 25 · LPRPDE' : 'Law 25 · PIPEDA'}</div>
+    <h1>{fr ? 'Politique de confidentialité' : 'Privacy policy'}</h1>
+    <p class="lead">{fr ? 'Dernière mise à jour : 30 novembre 2026' : 'Last updated: November 30, 2026'}</p>
+  </section>
+  <section class="wrap prose">
+    {fr ? <>
+      <p>AxioPilot respecte la vie privée des personnes avec qui elle communique. Cette politique explique quels renseignements personnels nous recueillons, pourquoi, comment nous les protégeons et quels sont vos droits, conformément à la <em>Loi sur la protection des renseignements personnels dans le secteur privé</em> du Québec (Loi 25) et, hors Québec, à la <em>Loi sur la protection des renseignements personnels et les documents électroniques</em> (LPRPDE).</p>
+      <h2>Responsable de la protection des renseignements personnels</h2>
+      <p>Le fondateur d'AxioPilot exerce la fonction de responsable de la protection des renseignements personnels. Pour toute question ou demande : <a href={mail}>{SITE.email}</a>.</p>
+      <h2>Renseignements que nous recueillons</h2>
+      <ul>
+        <li><strong>Formulaire de contact</strong> : nom, société, courriel professionnel, logiciel utilisé et contenu de votre message.</li>
+        <li><strong>Réservation d'un appel</strong> : nom, adresse courriel et toute information que vous choisissez d'indiquer.</li>
+        <li><strong>Échanges par courriel ou par téléphone</strong> : vos coordonnées et le contenu des échanges.</li>
+        <li><strong>Prospection professionnelle</strong> : nous pouvons utiliser des coordonnées professionnelles (nom, poste, entreprise, courriel ou téléphone professionnels) provenant de sources publiques ou de bases de données B2B pour vous présenter nos services. Chaque message comprend un moyen simple de ne plus être contacté, et toute demande de non-contact est appliquée sans délai.</li>
+        <li><strong>Navigation sur le site</strong> : aucun témoin (cookie) publicitaire ni de suivi. Des statistiques de visite anonymes et agrégées peuvent être produites par notre hébergeur, sans témoin ni identification des visiteurs.</li>
+      </ul>
+      <h2>Mandats clients</h2>
+      <p>Lorsqu'un client nous confie l'automatisation d'un processus, nous pouvons accéder à des renseignements que ce client détient (par exemple sur ses locataires ou ses fournisseurs). Nous agissons alors pour son compte : accès limité au strict nécessaire, données de test fictives quand c'est possible, aucune réutilisation à d'autres fins et retrait des accès à la fin du mandat sur demande.</p>
+      <h2>Pourquoi nous les utilisons</h2>
+      <ul>
+        <li>Répondre à vos demandes, organiser et tenir les appels.</li>
+        <li>Vous transmettre une proposition, réaliser les mandats et en assurer le suivi.</li>
+        <li>Vous présenter nos services dans un contexte professionnel, avec possibilité de refus à tout moment.</li>
+      </ul>
+      <p>Nous ne vendons ni ne louons vos renseignements personnels.</p>
+      <h2>Consentement</h2>
+      <p>En nous écrivant, en remplissant le formulaire ou en réservant un appel, vous consentez à l'utilisation de vos renseignements aux fins décrites ci-dessus. Vous pouvez retirer votre consentement en tout temps en écrivant à <a href={mail}>{SITE.email}</a>.</p>
+      <h2>Fournisseurs et communication hors du Québec</h2>
+      <p>Nous faisons appel à des fournisseurs, notamment Google Workspace (courriel, agenda, réservation), Netlify (hébergement du site et réception du formulaire) et des outils d'automatisation (par exemple Make). Ces fournisseurs peuvent conserver des renseignements à l'extérieur du Québec, notamment aux États-Unis. AxioPilot est exploitée en partie depuis l'extérieur du Canada ; vos renseignements peuvent donc être consultés hors du Québec. Avant toute communication hors du Québec, nous évaluons que les renseignements bénéficieront d'une protection adéquate, conformément à l'article 17 de la loi.</p>
+      <h2>Durée de conservation</h2>
+      <p>Les renseignements liés à une demande ou à un appel sont conservés au plus 24 mois après le dernier échange, sauf si un mandat est signé. Les renseignements liés à un mandat sont conservés pendant la durée exigée par les obligations comptables et fiscales applicables, puis détruits de façon sécuritaire.</p>
+      <h2>Sécurité</h2>
+      <p>Authentification à deux facteurs, accès limités à ce qui est nécessaire et retrait des accès aux outils des clients à la fin d'un mandat lorsque demandé. En cas d'incident de confidentialité présentant un risque de préjudice sérieux, nous aviserons les personnes concernées et les autorités compétentes.</p>
+      <h2>Vos droits</h2>
+      <p>Vous pouvez demander d'accéder à vos renseignements, de les faire corriger, de retirer votre consentement, de cesser toute communication ou de les faire supprimer lorsque la loi le permet. Écrivez à <a href={mail}>{SITE.email}</a> ; nous répondons dans un délai de 30 jours. Vous pouvez aussi vous adresser à la <a href="https://www.cai.gouv.qc.ca/" rel="noopener">Commission d'accès à l'information du Québec</a> ou, hors Québec, au <a href="https://www.priv.gc.ca/" rel="noopener">Commissariat à la protection de la vie privée du Canada</a>.</p>
+      <h2>Modifications</h2>
+      <p>Nous pouvons mettre à jour cette politique. La date de dernière mise à jour figure en haut de la page.</p>
+    </> : <>
+      <p>AxioPilot respects the privacy of the people it communicates with. This policy explains what personal information we collect, why, how we protect it and what your rights are, under Quebec's <em>Act respecting the protection of personal information in the private sector</em> (Law 25) and, outside Quebec, the <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA).</p>
+      <h2>Person in charge of personal information</h2>
+      <p>AxioPilot's founder is the person in charge of the protection of personal information. For any question or request: <a href={mail}>{SITE.email}</a>.</p>
+      <h2>Information we collect</h2>
+      <ul>
+        <li><strong>Contact form</strong>: name, company, work email, software used and the content of your message.</li>
+        <li><strong>Booking a call</strong>: name, email address and any information you choose to provide.</li>
+        <li><strong>Email or phone exchanges</strong>: your contact details and the content of the exchanges.</li>
+        <li><strong>Business prospecting</strong>: we may use business contact details (name, title, company, work email or phone) from public sources or B2B databases to present our services. Every message includes a simple way to opt out, and do-not-contact requests are applied promptly.</li>
+        <li><strong>Browsing the site</strong>: no advertising or tracking cookies. Anonymous, aggregated visit statistics may be produced by our host, without cookies or visitor identification.</li>
+      </ul>
+      <h2>Client engagements</h2>
+      <p>When a client asks us to automate a process, we may access information that client holds (for example about its tenants or vendors). We then act on the client's behalf: access limited to what is strictly necessary, fictional test data whenever possible, no reuse for other purposes and access removed at the end of the engagement on request.</p>
+      <h2>Why we use it</h2>
+      <ul>
+        <li>To reply to your requests and to organize and hold calls.</li>
+        <li>To send you a proposal, carry out engagements and provide support.</li>
+        <li>To present our services in a business context, with the option to opt out at any time.</li>
+      </ul>
+      <p>We do not sell or rent your personal information.</p>
+      <h2>Consent</h2>
+      <p>By writing to us, filling in the form or booking a call, you consent to the use of your information for the purposes above. You may withdraw consent at any time by writing to <a href={mail}>{SITE.email}</a>.</p>
+      <h2>Service providers and transfers outside Quebec</h2>
+      <p>We use service providers, including Google Workspace (email, calendar, booking), Netlify (site hosting and form handling) and automation tools (for example Make). They may store information outside Quebec, including in the United States. AxioPilot is operated partly from outside Canada, so your information may be accessed outside Quebec. Before any such transfer, we assess that the information will receive adequate protection, as required by section 17 of the Quebec act.</p>
+      <h2>Retention</h2>
+      <p>Information related to a request or a call is kept for at most 24 months after the last exchange, unless an engagement is signed. Information related to an engagement is kept for the period required by applicable accounting and tax obligations, then securely destroyed.</p>
+      <h2>Security</h2>
+      <p>Two-factor authentication, access limited to what is needed and removal of access to client tools at the end of an engagement on request. In the event of a confidentiality incident presenting a risk of serious injury, we will notify the people concerned and the competent authorities.</p>
+      <h2>Your rights</h2>
+      <p>You may ask to access or correct your information, withdraw consent, stop all communication or have your information deleted where the law allows. Write to <a href={mail}>{SITE.email}</a>; we reply within 30 days. You may also contact the <a href="https://www.cai.gouv.qc.ca/" rel="noopener">Commission d'accès à l'information du Québec</a> or, outside Quebec, the <a href="https://www.priv.gc.ca/" rel="noopener">Office of the Privacy Commissioner of Canada</a>.</p>
+      <h2>Changes</h2>
+      <p>We may update this policy. The date of the last update appears at the top of this page.</p>
+    </>}
+  </section>
+</Base>

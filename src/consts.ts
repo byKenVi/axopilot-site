@@ -1,13 +1,19 @@
 export const SITE = {
   name: 'AxioPilot',
   url: 'https://axiopilot.com',
-  title: 'AxioPilot · Automatisation pour agences du Québec',
-  description:
-    "AxioPilot aide les agences marketing et web du Québec à récupérer les heures perdues en tâches répétitives : rapports clients, approbations, feuilles de temps, facturation, accueil des clients. Livré en 21 jours.",
+  title: {
+    fr: 'Automatisation pour la gestion immobilière et les CRM | AxioPilot',
+    en: 'Property Management & CRM Automation | AxioPilot',
+  },
+  description: {
+    fr: "AxioPilot aide les sociétés de gestion immobilière à éliminer les tâches manuelles et les ruptures de processus entre leurs logiciels, leurs équipes, leurs locataires et leurs prestataires.",
+    en: 'AxioPilot helps property management companies eliminate manual work between their existing software, teams, tenants and vendors.',
+  },
   email: 'kevin@axiopilot.com',
   linkedin: '', // à compléter : URL de la page LinkedIn
   // Lien de l'agenda de réservation Google Agenda. Tant qu'il est vide, les boutons ouvrent un courriel.
   bookingUrl: 'https://calendar.app.google/36aPX9WEMsn4uUhh9',
+  postal: '01 BP 8080 Cotonou, Bénin',
 };
 
 export const bookingHref = SITE.bookingUrl
