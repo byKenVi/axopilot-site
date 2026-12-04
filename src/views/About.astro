@@ -1,62 +1,76 @@
 ---
+// Page À propos : uniquement des faits vérifiables (aucun client, chiffre ou titre inventé).
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
-import type { Lang } from '../i18n';
-interface Props { lang: Lang; showTodo?: boolean }
-const { lang, showTodo = true } = Astro.props;
+import ToolStrip from '../components/ToolStrip.astro';
+import { routes, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const d = {
   fr: {
     title: 'À propos',
-    desc: 'AxioPilot automatise les tâches manuelles des sociétés de gestion immobilière, en complément de leurs logiciels. Fondée par Kevin, qui construit et automatise des CRM et des flux de travail.',
+    desc: 'AxioPilot automatise les tâches manuelles des sociétés de gestion immobilière et les CRM, en complément des logiciels existants. Fondée par Kevin.',
     eyebrow: 'À propos',
-    h1: 'Un spécialiste de l’automatisation, concentré sur la gestion immobilière.',
-    lead: 'AxioPilot ne vend pas de l’intelligence artificielle pour le principe. Elle supprime des tâches manuelles et améliore des processus concrets, en travaillant avec les outils que vous utilisez déjà.',
+    h1: 'Moins de tâches manuelles. Pas plus de logiciels.',
+    lead: 'AxioPilot ne vend pas de l’intelligence artificielle pour le principe. On supprime des tâches manuelles et on améliore des processus concrets, en travaillant avec les outils que vous utilisez déjà.',
     whyT: 'Pourquoi la gestion immobilière',
     why: [
-      'Les sociétés de gestion immobilière travaillent avec beaucoup d’intervenants : propriétaires, locataires, fournisseurs, équipes internes. Chaque échange passe par un outil différent.',
+      'Une société de gestion immobilière travaille avec beaucoup d’intervenants : propriétaires, locataires, fournisseurs, équipes internes. Chaque échange passe par un outil différent.',
       'Les logiciels spécialisés couvrent une grande partie du travail. <strong>Ce qui reste se situe souvent entre les outils</strong> : une information à retaper, une relance à écrire, un rapport à assembler. C’est là qu’on intervient.',
     ],
     kevinT: 'Le fondateur',
     kevin: [
-      '<strong>Kevin</strong>, fondateur d’AxioPilot, construit et automatise des CRM et des flux de travail : synchronisation de données, statuts, relances, rapports.',
-      'Il mène lui-même chaque appel, chaque diagnostic et chaque mise en place : vous parlez à la personne qui construit.',
+      '<strong>Kevin</strong> a fondé AxioPilot pour une raison simple : les équipes perdent du temps à faire circuler l’information à la main entre des logiciels qui pourraient se parler.',
+      'Il construit et automatise des CRM et des flux de travail, et mène lui-même chaque diagnostic et chaque mise en place. Vous parlez à la personne qui construit.',
     ],
-    todo: 'À COMPLÉTER PAR KEVIN : 2 ou 3 faits vérifiables sur ton parcours CRM (types d’entreprises, outils, nombre de projets). Pas de chiffres inventés.',
+    builtE: 'Déjà construit', builtT: 'Des automatisations qui tournent, pas des promesses.',
+    builtL: 'Trois réalisations d’AxioPilot. Une est en service sur ce site, deux sont des démonstrations avec des données fictives.',
+    built: [
+      ['En service', 'auto', 'La publication de ce site', 'Le blogue d’axiopilot.com se rédige, s’illustre et se publie selon un calendrier, le mardi et le jeudi, sans intervention manuelle. Le site se reconstruit seul le jour de publication.'],
+      ['Démonstration', 'ill', 'L’accueil d’un nouveau client', 'Un formulaire rempli crée le projet dans ClickUp avec 8 tâches datées, prépare les dossiers dans Google Drive, envoie le courriel de bienvenue et tient un registre. Durée mesurée : 12 secondes.'],
+      ['Démonstration', 'ill', 'Le rapport mensuel', 'Make lit les chiffres d’un tableur, produit un rapport PDF avec graphiques et faits saillants rédigés, puis prépare le courriel d’envoi en brouillon, prêt à relire.'],
+    ],
     factsT: 'En bref',
     facts: [
-      ['Spécialité', 'Automatisation des tâches manuelles en gestion immobilière'],
-      ['Outils', 'Make, Zapier, n8n, API, CRM'],
-      ['Langues', 'Français et anglais'],
-      ['Fonctionnement', 'À distance, aux heures de Montréal (HNE)'],
+      ['Spécialités', 'Gestion immobilière · automatisation CRM'],
+      ['Outils', 'Make, Zapier, n8n, Zoho CRM, HubSpot, Monday, Google Workspace, API'],
+      ['Langues', 'Français avec Kevin · anglais avec notre associé anglophone'],
+      ['Disponibilité', 'Du lundi au vendredi, 9 h à 17 h, heure de Montréal'],
+      ['Fonctionnement', 'À distance, par visioconférence, téléphone et courriel'],
       ['Marché', 'Québec et reste du Canada'],
-      ['Contact', 'kevin@axiopilot.com'],
     ],
   },
   en: {
     title: 'About',
-    desc: 'AxioPilot automates manual work for property management companies, alongside their existing software. Founded by Kevin, who builds and automates CRMs and workflows.',
+    desc: 'AxioPilot automates manual work for property management companies and CRMs, alongside existing software. Founded by Kevin.',
     eyebrow: 'About',
-    h1: 'An automation specialist, focused on property management.',
-    lead: 'AxioPilot doesn’t sell AI for its own sake. It removes manual tasks and improves concrete processes, working with the tools you already use.',
+    h1: 'Less manual work. Not more software.',
+    lead: 'AxioPilot doesn’t sell AI for its own sake. We remove manual tasks and improve concrete processes, working with the tools you already use.',
     whyT: 'Why property management',
     why: [
-      'Property management companies work with many parties: owners, tenants, vendors, internal teams. Each exchange runs through a different tool.',
+      'A property management company works with many parties: owners, tenants, vendors, internal teams. Each exchange runs through a different tool.',
       'Specialized software covers a large share of the work. <strong>What remains often sits between the tools</strong>: information to retype, a reminder to write, a report to assemble. That’s where we come in.',
     ],
     kevinT: 'The founder',
     kevin: [
-      '<strong>Kevin</strong>, AxioPilot’s founder, builds and automates CRMs and workflows: data sync, statuses, reminders, reports.',
-      'He personally leads every call, diagnosis and implementation: you talk to the person who builds.',
+      '<strong>Kevin</strong> founded AxioPilot for a simple reason: teams lose time moving information by hand between software that could talk to each other.',
+      'He builds and automates CRMs and workflows, and personally leads every diagnosis and implementation. You deal with the person who builds.',
     ],
-    todo: 'TO COMPLETE BY KEVIN: 2 or 3 verifiable facts about your CRM background (types of companies, tools, number of projects). No invented figures.',
+    builtE: 'Already built', builtT: 'Automations that run, not promises.',
+    builtL: 'Three AxioPilot builds. One is live on this site, two are demos with fictional data.',
+    built: [
+      ['Live', 'auto', 'Publishing this site', 'The axiopilot.com blog is written, illustrated and published on a schedule, Tuesdays and Thursdays, with no manual step. The site rebuilds itself on publishing days.'],
+      ['Demo', 'ill', 'New client onboarding', 'A completed form creates the project in ClickUp with 8 dated tasks, sets up Google Drive folders, sends the welcome email and keeps a log. Measured run time: 12 seconds.'],
+      ['Demo', 'ill', 'The monthly report', 'Make reads figures from a spreadsheet, produces a PDF report with charts and written highlights, then drafts the email, ready to review.'],
+    ],
     factsT: 'At a glance',
     facts: [
-      ['Focus', 'Automating manual work in property management'],
-      ['Tools', 'Make, Zapier, n8n, APIs, CRMs'],
-      ['Languages', 'English and French'],
-      ['How we work', 'Remotely, on Eastern Time (Montreal)'],
+      ['Focus', 'Property management · CRM automation'],
+      ['Tools', 'Make, Zapier, n8n, Zoho CRM, HubSpot, Monday, Google Workspace, APIs'],
+      ['Languages', 'English with our English-speaking associate · French with Kevin'],
+      ['Availability', 'Monday to Friday, 9 am to 5 pm Eastern Time'],
+      ['How we work', 'Remotely, by video call, phone and email'],
       ['Market', 'Quebec and the rest of Canada'],
-      ['Contact', 'kevin@axiopilot.com'],
     ],
   },
 }[lang];
@@ -65,7 +79,7 @@ const d = {
   <section class="page-hero">
     <div class="container">
       <div class="eyebrow">{d.eyebrow}</div>
-      <h1 class="h1" style="margin-top:22px;max-width:20ch">{d.h1}</h1>
+      <h1 class="h1" style="margin-top:22px;max-width:16ch">{d.h1}</h1>
       <p class="lead">{d.lead}</p>
     </div>
   </section>
@@ -77,12 +91,26 @@ const d = {
     </div>
   </section>
 
-  <section class="section band">
+  <section class="section band" aria-labelledby="built">
+    <div class="container">
+      <div class="section-head split">
+        <div><div class="eyebrow">{d.builtE}</div><h2 id="built" class="h2" style="margin-top:18px">{d.builtT}</h2></div>
+        <p class="lead">{d.builtL}</p>
+      </div>
+      <div class="built">
+        {d.built.map(([status, kind, t, p]) => (
+          <div class="card card-hover"><span class={`tag status tag-${kind}`}>{status}</span><h3>{t}</h3><p>{p}</p></div>
+        ))}
+      </div>
+      {lang === 'fr' && <p style="margin-top:28px"><a class="link" href={routes.blog.fr}>Voir le blogue publié automatiquement →</a></p>}
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container about-grid">
       <div class="stack">
         <h2 class="h2" style="font-size:clamp(28px,3vw,38px)">{d.kevinT}</h2>
         {d.kevin.map((p) => <p set:html={p} />)}
-        {showTodo && <p class="placeholder">{d.todo}</p>}
       </div>
       <div>
         <h3 style="margin-bottom:14px">{d.factsT}</h3>
@@ -91,5 +119,6 @@ const d = {
     </div>
   </section>
 
+  <ToolStrip lang={lang} />
   <CtaBand lang={lang} />
 </Base>

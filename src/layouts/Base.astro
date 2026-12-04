@@ -16,7 +16,7 @@ interface Props {
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { lang = 'fr', page, title, description = SITE.description[lang], type = 'website', image = '/og-image.png', noindex = false, jsonLd } = Astro.props;
+const { lang = 'fr', page, title, description = SITE.description[lang], type = 'website', image = `/og-${lang}.jpg`, noindex = false, jsonLd } = Astro.props;
 const t = ui[lang];
 const fullTitle = title ? `${title} | AxioPilot` : SITE.title[lang];
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -35,7 +35,18 @@ const org = {
   availableLanguage: ['fr', 'en'],
   knowsAbout: ['Property management', 'Workflow automation', 'CRM automation', 'Software integration'],
 };
-const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'AxioPilot', url: new URL(routes.home[lang], SITE.url).href, inLanguage: t.locale };
+// Fil d'Ariane pour les pages intérieures (aide Google à comprendre la structure)
+const crumbs = page && page !== 'home' && title ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.home, item: new URL(routes.home[lang], SITE.url).href },
+    { '@type': 'ListItem', position: 2, name: title, item: canonical },
+  ],
+} : null;
+const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const hasCrumbs = extra.some((x) => x['@type'] === 'BreadcrumbList');
+const ld = [org, ...(page === 'home' ? [website] : []), ...(crumbs && !hasCrumbs ? [crumbs] : []), ...extra];
 ---
 <!doctype html>
 <html lang={t.locale}>
@@ -45,7 +56,7 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
-  {noindex && <meta name="robots" content="noindex">}
+  <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'}>
   {bilingual && <>
     <link rel="alternate" hreflang="fr-CA" href={new URL(routes[page].fr, SITE.url).href}>
     <link rel="alternate" hreflang="en-CA" href={new URL(routes[page].en, SITE.url).href}>
@@ -63,6 +74,8 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

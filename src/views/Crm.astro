@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ToolStrip from '../components/ToolStrip.astro';
+import { routes, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const r = (k: keyof typeof routes) => routes[k][lang];
+
+const d = {
+  fr: {
+    title: 'Automatisation CRM : Zoho, HubSpot, Monday',
+    desc: 'Automatisation et intégration de CRM (Zoho CRM, HubSpot, Monday, Pipedrive) avec vos logiciels de gestion, votre comptabilité et vos courriels. Sans ressaisie, à prix fixe.',
+    eyebrow: 'Automatisation CRM',
+    h1: 'On automatise votre CRM et on le relie à vos autres logiciels.',
+    lead: 'Zoho CRM, HubSpot, Monday, Pipedrive ou un autre : on fait circuler les informations entre votre CRM, votre logiciel de gestion immobilière, votre comptabilité, vos formulaires et vos courriels. Fini les copier-coller d’un écran à l’autre.',
+    cta: 'Parler de votre CRM', cta2: 'Voir la méthode',
+    whatE: 'Ce qu’on automatise', whatT: 'Six chantiers fréquents dans un CRM.',
+    what: [
+      ['Entrées automatiques', 'Les formulaires, courriels et demandes créent ou mettent à jour la bonne fiche, sans ressaisie.'],
+      ['Synchronisation', 'Contacts, immeubles, mandats et statuts restent identiques entre le CRM et vos logiciels métier.'],
+      ['Étapes et tâches', 'Quand une fiche change d’étape, les tâches, rappels et assignations se créent seuls.'],
+      ['Relances', 'Prospects, propriétaires, fournisseurs : les relances partent selon des règles claires, et s’arrêtent dès qu’on répond.'],
+      ['Rapports', 'Tableaux de bord et rapports alimentés automatiquement, prêts à relire.'],
+      ['Données propres', 'Doublons fusionnés, champs normalisés, historique lisible.'],
+    ],
+    pmE: 'En gestion immobilière', pmT: 'À quoi peut servir un CRM relié à vos outils.',
+    pmL: 'Votre logiciel de gestion gère les baux et la comptabilité. Le CRM gère souvent tout ce qui est relation : à vérifier avec vous.',
+    pm: [
+      ['Mandats de gestion', 'Suivre les propriétaires qui envisagent de vous confier leurs immeubles, de la première demande à la signature.'],
+      ['Demandes de location', 'Centraliser les demandes reçues par courriel, formulaire ou téléphone, puis passer les bonnes au logiciel de gestion.'],
+      ['Relations fournisseurs', 'Coordonnées, documents, échéances et historique des interventions au même endroit.'],
+    ],
+    otherT: 'Pas en gestion immobilière ?',
+    other: 'On automatise aussi les CRM des entreprises de services. La méthode est la même : on part de vos outils, on vérifie, puis on construit.',
+    howE: 'Avant de construire', howT: 'On vérifie ce que votre CRM permet vraiment.',
+    checks: [
+      ['Votre forfait', 'Les automatisations natives et l’accès à l’API varient selon l’abonnement.'],
+      ['Les limites d’API', 'Nombre d’appels, champs accessibles, webhooks disponibles.'],
+      ['La bonne voie', 'Automatisations natives du CRM, Make, Zapier, n8n ou API directe : la plus simple qui tient la route.'],
+      ['Le coût total', 'Outils tiers inclus, annoncé avant de commencer.'],
+    ],
+    faqT: 'Questions fréquentes',
+    faq: [
+      ['Avec quels CRM travaillez-vous ?', 'Zoho CRM, HubSpot, Monday, Pipedrive, Salesforce et d’autres, à condition qu’ils offrent une API ou des intégrations. On vérifie votre forfait avant toute proposition.'],
+      ['Faut-il changer de CRM ?', 'Non. On part du CRM que vous avez. Si vous n’en avez pas, on peut vous aider à en choisir un et à le mettre en place.'],
+      ['Est-ce que mon CRM ne le fait pas déjà ?', 'Parfois, oui. Si une automatisation native suffit, on vous la montre et on ne vous la vend pas.'],
+      ['Combien ça coûte ?', 'Un prix fixe, établi par écrit après l’appel de découverte, selon le processus à automatiser.'],
+    ],
+  },
+  en: {
+    title: 'CRM automation: Zoho, HubSpot, Monday',
+    desc: 'CRM automation and integration (Zoho CRM, HubSpot, Monday, Pipedrive) with your property software, accounting and email. No retyping, fixed price.',
+    eyebrow: 'CRM automation',
+    h1: 'We automate your CRM and connect it to your other software.',
+    lead: 'Zoho CRM, HubSpot, Monday, Pipedrive or another: we make information flow between your CRM, your property management software, your accounting, your forms and your email. No more copying from one screen to another.',
+    cta: 'Talk about your CRM', cta2: 'See the method',
+    whatE: 'What we automate', whatT: 'Six common CRM projects.',
+    what: [
+      ['Automatic entries', 'Forms, emails and requests create or update the right record, with no retyping.'],
+      ['Sync', 'Contacts, buildings, mandates and statuses stay identical between your CRM and line-of-business software.'],
+      ['Stages and tasks', 'When a record changes stage, tasks, reminders and assignments are created on their own.'],
+      ['Follow-ups', 'Leads, owners, vendors: follow-ups go out on clear rules and stop as soon as someone replies.'],
+      ['Reports', 'Dashboards and reports fed automatically, ready to review.'],
+      ['Clean data', 'Duplicates merged, fields normalized, readable history.'],
+    ],
+    pmE: 'In property management', pmT: 'What a CRM connected to your tools can do.',
+    pmL: 'Your property software handles leases and accounting. The CRM often handles relationships: to be checked with you.',
+    pm: [
+      ['Management mandates', 'Track owners considering handing you their buildings, from first inquiry to signature.'],
+      ['Rental inquiries', 'Centralize inquiries from email, forms or phone, then pass qualified ones to your property software.'],
+      ['Vendor relations', 'Contact details, documents, deadlines and job history in one place.'],
+    ],
+    otherT: 'Not in property management?',
+    other: 'We also automate CRMs for service businesses. The method is the same: start from your tools, check, then build.',
+    howE: 'Before we build', howT: 'We check what your CRM actually allows.',
+    checks: [
+      ['Your plan', 'Native automations and API access vary by subscription.'],
+      ['API limits', 'Call volume, accessible fields, available webhooks.'],
+      ['The right route', 'Native CRM automations, Make, Zapier, n8n or direct API: the simplest one that holds.'],
+      ['Total cost', 'Third-party tools included, stated before we start.'],
+    ],
+    faqT: 'Frequently asked questions',
+    faq: [
+      ['Which CRMs do you work with?', 'Zoho CRM, HubSpot, Monday, Pipedrive, Salesforce and others, as long as they offer an API or integrations. We check your plan before any proposal.'],
+      ['Do we need to switch CRM?', 'No. We start from the CRM you have. If you don’t have one, we can help you choose and set it up.'],
+      ['Doesn’t my CRM already do this?', 'Sometimes it does. If a native automation is enough, we show it to you and don’t sell it.'],
+      ['How much does it cost?', 'A fixed price, set in writing after the discovery call, based on the process to automate.'],
+    ],
+  },
+}[lang];
+
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: d.title, serviceType: 'CRM automation', description: d.desc, provider: { '@type': 'Organization', name: 'AxioPilot' }, areaServed: { '@type': 'Country', name: 'Canada' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base lang={lang} page="crm" title={d.title} description={d.desc} jsonLd={ld}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">{d.eyebrow}</div>
+      <h1 class="h1" style="margin-top:22px;max-width:18ch">{d.h1}</h1>
+      <p class="lead">{d.lead}</p>
+      <div class="cta-row">
+        <a class="btn btn-light btn-lg" href={r('book')}>{d.cta} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-outline-light btn-lg" href={r('how')}>{d.cta2}</a>
+      </div>
+    </div>
+  </section>
+
+  <ToolStrip lang={lang} />
+
+  <section class="section" aria-labelledby="c1">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow"><span class="n">01</span> {d.whatE}</div>
+        <h2 id="c1" class="h2">{d.whatT}</h2>
+      </div>
+      <div class="grid g3">
+        {d.what.map(([t, p], i) => <div class="card card-hover"><span class="k">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="c2">
+    <div class="container">
+      <div class="section-head split">
+        <div><div class="eyebrow"><span class="n">02</span> {d.pmE}</div><h2 id="c2" class="h2" style="margin-top:18px">{d.pmT}</h2></div>
+        <p class="lead">{d.pmL}</p>
+      </div>
+      <div class="who">{d.pm.map(([t, p]) => <div><h3>{t}</h3><p>{p}</p></div>)}</div>
+      <div class="card" style="margin-top:40px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+        <div><h3>{d.otherT}</h3><p style="margin-top:6px">{d.other}</p></div>
+        <a class="btn btn-primary" href={r('contact')}>{lang === 'fr' ? 'Nous écrire' : 'Email us'}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="c3">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow"><span class="n">03</span> {d.howE}</div>
+        <h2 id="c3" class="h2">{d.howT}</h2>
+      </div>
+      <ul class="rules">{d.checks.map(([b, s]) => <li><div><b>{b}</b><span>{s}</span></div></li>)}</ul>
+      <p style="margin-top:32px"><a class="link" href={r('how')}>{lang === 'fr' ? 'Détail de la méthode' : 'Full method'} →</a></p>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="c4">
+    <div class="container section-head split" style="align-items:start;margin-bottom:0">
+      <h2 id="c4" class="h2">{d.faqT}</h2>
+      <div class="faq">{d.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>

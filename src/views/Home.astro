@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import HandoffCard from '../components/HandoffCard.astro';
+import Story from '../components/Story.astro';
+import ToolStrip from '../components/ToolStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../i18n';
 interface Props { lang: Lang }
@@ -14,6 +15,13 @@ const d = {
     lead: 'AxioPilot aide les sociétés de gestion immobilière à éliminer les ressaisies, les relances et les transferts manuels entre <strong>leurs logiciels, leurs équipes, leurs locataires et leurs prestataires</strong>. Vos outils actuels restent en place.',
     cta: 'Réserver un appel de 30 min', cta2: 'Voir notre méthode',
     meta: ['Gratuit et sans engagement', 'Vos logiciels restent en place', 'Faisabilité vérifiée avant toute proposition'],
+    offE: 'Ce qu’on fait',
+    offT: 'Deux expertises, une même méthode.',
+    offL: 'La gestion immobilière est notre spécialité. L’automatisation de CRM est le savoir-faire qu’on met au service de vos outils.',
+    off: [
+      ['Spécialité', 'Gestion immobilière', 'Demandes retranscrites, relances des fournisseurs, approbations des propriétaires, rapports : on automatise ce que votre logiciel de gestion ne couvre pas.', ['Demandes', 'Fournisseurs', 'Approbations', 'Rapports'], 'pm'],
+      ['Savoir-faire', 'Automatisation CRM', 'Zoho CRM, HubSpot, Monday ou un autre : on automatise votre CRM et on le relie à vos logiciels, vos formulaires et vos courriels.', ['Zoho CRM', 'HubSpot', 'Monday', 'Make', 'n8n'], 'crm'],
+    ],
     whoEyebrow: 'Pour qui',
     whoTitle: 'Conçu pour les équipes de gestion immobilière qui travaillent déjà avec un logiciel.',
     who: [
@@ -55,7 +63,8 @@ const d = {
       ['Est-ce que ça fonctionne avec Yardi, Buildium ou AppFolio ?', 'Ça dépend de votre abonnement et des accès disponibles (API, exports, intégrations). On le vérifie avant toute proposition et on ne promet jamais une intégration avant cette vérification.'],
       ['Et nos données ?', 'On demande le minimum d’accès nécessaire, on travaille avec des données fictives pendant les tests quand c’est possible et on respecte la Loi 25. Vos données restent dans vos outils.'],
       ['Combien ça coûte ?', 'Le prix est fixe et dépend du processus à automatiser. Il est établi après l’appel de découverte, par écrit, avant le début des travaux.'],
-      ['Comment travaillez-vous ?', 'À distance, en français ou en anglais, aux heures de Montréal. Les échanges se font par visioconférence, téléphone et courriel.'],
+      ['Travaillez-vous avec Zoho, HubSpot ou Monday ?', 'Oui, entre autres. On automatise les CRM et on les relie à vos autres logiciels, après avoir vérifié ce que votre forfait permet (API, intégrations).'],
+      ['Comment travaillez-vous ?', 'À distance, de 9 h à 17 h, heure de Montréal. En français, ou en anglais avec notre associé anglophone. Par visioconférence, téléphone et courriel.'],
     ],
   },
   en: {
@@ -64,6 +73,13 @@ const d = {
     lead: 'AxioPilot helps property management companies eliminate retyping, follow-ups and manual transfers between <strong>their existing software, teams, tenants and vendors</strong>. Your current tools stay in place.',
     cta: 'Book a 30-min call', cta2: 'See how we work',
     meta: ['Free, no commitment', 'Your software stays in place', 'Feasibility checked before any proposal'],
+    offE: 'What we do',
+    offT: 'Two areas of expertise, one method.',
+    offL: 'Property management is our specialty. CRM automation is the know-how we bring to your tools.',
+    off: [
+      ['Specialty', 'Property management', 'Retyped requests, chasing contractors, owner approvals, reports: we automate what your property software doesn’t cover.', ['Requests', 'Vendors', 'Approvals', 'Reports'], 'pm'],
+      ['Know-how', 'CRM automation', 'Zoho CRM, HubSpot, Monday or another: we automate your CRM and connect it to your software, forms and email.', ['Zoho CRM', 'HubSpot', 'Monday', 'Make', 'n8n'], 'crm'],
+    ],
     whoEyebrow: 'Who it’s for',
     whoTitle: 'Built for property management teams that already run on software.',
     who: [
@@ -105,7 +121,8 @@ const d = {
       ['Does it work with Yardi, Buildium or AppFolio?', 'It depends on your plan and the access available (API, exports, integrations). We check this before any proposal and never promise an integration before that check.'],
       ['What about our data?', 'We ask for the minimum access needed, use fictional data for testing whenever possible and follow Canadian privacy law. Your data stays in your tools.'],
       ['How much does it cost?', 'The price is fixed and depends on the process to automate. It is set in writing after the discovery call, before any work starts.'],
-      ['How do you work?', 'Remotely, in English or French, on Eastern Time (Montreal). We meet by video call, phone and email.'],
+      ['Do you work with Zoho, HubSpot or Monday?', 'Yes, among others. We automate CRMs and connect them to your other software, after checking what your plan allows (API, integrations).'],
+      ['How do you work?', 'Remotely, 9 am to 5 pm Eastern Time. In English with our English-speaking associate, or in French. By video call, phone and email.'],
     ],
   },
 }[lang];
@@ -117,26 +134,32 @@ const faqLd = {
 };
 ---
 <Base lang={lang} page="home" jsonLd={faqLd}>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">{d.eyebrow}</div>
-        <h1 class="h1" style="margin-top:22px" set:html={d.h1} />
-        <p class="lead" set:html={d.lead} />
-        <div class="cta-row">
-          <a class="btn btn-primary btn-lg" href={r('book')}>{d.cta} <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost btn-lg" href={r('how')}>{d.cta2}</a>
-        </div>
-        <ul class="hero-meta">{d.meta.map((m) => <li>{m}</li>)}</ul>
+  <Story lang={lang} />
+
+  <ToolStrip lang={lang} />
+
+  <section class="section" aria-labelledby="off-t">
+    <div class="container">
+      <div class="section-head split">
+        <div><div class="eyebrow"><span class="n">01</span> {d.offE}</div><h2 id="off-t" class="h2" style="margin-top:18px">{d.offT}</h2></div>
+        <p class="lead">{d.offL}</p>
       </div>
-      <HandoffCard lang={lang} />
+      <div class="offerings">
+        {d.off.map(([k, t, p, tags, key], i) => (
+          <a class={`offering${i === 0 ? ' dark' : ''}`} href={r(key as 'pm' | 'crm')}>
+            <span class="go" aria-hidden="true">→</span>
+            <span class="k">{k}</span><h3>{t}</h3><p>{p}</p>
+            <ul>{(tags as string[]).map((x) => <li>{x}</li>)}</ul>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
   <section class="section band" aria-labelledby="who-t">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow"><span class="n">01</span> {d.whoEyebrow}</div>
+        <div class="eyebrow"><span class="n">02</span> {d.whoEyebrow}</div>
         <h2 id="who-t" class="h2">{d.whoTitle}</h2>
       </div>
       <div class="who">{d.who.map(([t, p]) => <div><h3>{t}</h3><p>{p}</p></div>)}</div>
@@ -147,7 +170,7 @@ const faqLd = {
     <div class="container">
       <div class="section-head split">
         <div>
-          <div class="eyebrow"><span class="n">02</span> {d.probEyebrow}</div>
+          <div class="eyebrow"><span class="n">03</span> {d.probEyebrow}</div>
           <h2 id="prob-t" class="h2" style="margin-top:18px">{d.probTitle}</h2>
         </div>
         <p class="lead">{d.probLead}</p>
@@ -162,11 +185,11 @@ const faqLd = {
   <section class="section band" aria-labelledby="how-t">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow"><span class="n">03</span> {d.howEyebrow}</div>
+        <div class="eyebrow"><span class="n">04</span> {d.howEyebrow}</div>
         <h2 id="how-t" class="h2">{d.howTitle}</h2>
       </div>
       <div class="grid g3">
-        {d.how.map(([n, t, p]) => <div class="card"><span class="k">{n}</span><h3>{t}</h3><p>{p}</p></div>)}
+        {d.how.map(([n, t, p]) => <div class="card card-hover"><span class="k">{n}</span><h3>{t}</h3><p>{p}</p></div>)}
       </div>
     </div>
   </section>
@@ -174,11 +197,11 @@ const faqLd = {
   <section class="section" aria-labelledby="res-t">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow"><span class="n">04</span> {d.resEyebrow}</div>
+        <div class="eyebrow"><span class="n">05</span> {d.resEyebrow}</div>
         <h2 id="res-t" class="h2">{d.resTitle}</h2>
       </div>
       <div class="grid g4">
-        {d.res.map(([t, p]) => <div class="card"><h3>{t}</h3><p>{p}</p></div>)}
+        {d.res.map(([t, p]) => <div class="card card-hover"><h3>{t}</h3><p>{p}</p></div>)}
       </div>
       <p style="margin-top:28px"><a class="link" href={r('pm')}>{d.resCta} →</a></p>
     </div>

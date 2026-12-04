@@ -1,0 +1,133 @@
+---
+// Héros + récit au défilement : une demande qui traverse vos outils.
+// Le texte est dans le HTML (référencement, lecteurs d'écran, sans JavaScript) ;
+// la scène 3D (src/scripts/story-scene.ts) est chargée après l'affichage du titre.
+import { routes, ui, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = {
+  fr: {
+    eyebrow: 'Automatisation pour la gestion immobilière',
+    h1: 'Nous automatisons les tâches manuelles que votre logiciel de gestion immobilière <em>ne couvre pas</em>.',
+    lead: 'Ressaisies, relances, approbations, rapports : AxioPilot relie vos logiciels, vos équipes, vos locataires et vos fournisseurs. Vos outils actuels restent en place.',
+    cta: 'Réserver un appel de 30 min', cta2: 'Voir la méthode',
+    meta: ['Gratuit et sans engagement', 'Vos logiciels restent en place', 'Faisabilité vérifiée d’abord'],
+    scroll: 'Faites défiler : suivez une demande',
+    chapters: [
+      ['Réception', 'Une demande arrive.', 'Un locataire signale une fuite. Par courriel, par téléphone ou par votre formulaire web. Quelqu’un doit la lire, puis la retaper.', 'manual', 'À la main'],
+      ['Aujourd’hui', 'Puis elle circule à la main.', 'Logiciel de gestion, fournisseur, propriétaire, comptabilité, CRM : chaque étape peut demander une ressaisie, un courriel ou une relance. Si c’est le cas chez vous, c’est là que le temps part.', 'manual', 'Ressaisies et relances'],
+      ['Intégration', 'On relie vos outils existants.', 'Sans remplacer votre logiciel. On vérifie d’abord ce que votre abonnement permet (API, exports, Make, Zapier, n8n), puis on construit les liens qui manquent.', 'check', 'Vérifié avant d’être promis'],
+      ['Automatisation', 'La demande circule seule.', 'Le fournisseur est relancé, le propriétaire approuve par un lien, le locataire est informé. Votre équipe vérifie au lieu de retaper.', 'auto', 'Automatisé'],
+      ['Résultat', 'Votre équipe garde la main.', 'Chaque étape est tracée et le rapport se prépare seul. On mesure avec vous ce qui a réellement changé.', 'auto', 'Suivi mensuel'],
+    ],
+    endCta: 'Parlons de vos tâches manuelles',
+    rail: 'Étapes du récit',
+  },
+  en: {
+    eyebrow: 'Automation for property management',
+    h1: 'We automate the manual tasks your property management software <em>doesn’t cover</em>.',
+    lead: 'Retyping, follow-ups, approvals, reports: AxioPilot connects your software, teams, tenants and vendors. Your current tools stay in place.',
+    cta: 'Book a 30-min call', cta2: 'See the method',
+    meta: ['Free, no commitment', 'Your software stays in place', 'Feasibility checked first'],
+    scroll: 'Scroll: follow one request',
+    chapters: [
+      ['Intake', 'A request comes in.', 'A tenant reports a leak. By email, by phone or through your web form. Someone has to read it, then retype it.', 'manual', 'By hand'],
+      ['Today', 'Then it moves by hand.', 'Property software, vendor, owner, accounting, CRM: each step can mean retyping, an email or a reminder. If that’s the case for you, that’s where the time goes.', 'manual', 'Retyping and chasing'],
+      ['Integration', 'We connect the tools you have.', 'Without replacing your software. We first check what your plan allows (API, exports, Make, Zapier, n8n), then build the missing links.', 'check', 'Checked before promised'],
+      ['Automation', 'The request moves on its own.', 'The vendor is chased, the owner approves through a link, the tenant is informed. Your team reviews instead of retyping.', 'auto', 'Automated'],
+      ['Result', 'Your team stays in control.', 'Every step is tracked and the report prepares itself. We measure with you what actually changed.', 'auto', 'Monthly support'],
+    ],
+    endCta: 'Let’s talk about your manual tasks',
+    rail: 'Story steps',
+  },
+}[lang];
+const labels = lang === 'fr'
+  ? { tenant: 'Locataire', pms: 'Logiciel de gestion', crm: 'CRM', accounting: 'Comptabilité', vendor: 'Fournisseur', owner: 'Propriétaire', report: 'Rapport mensuel', approved: 'Approuvé' }
+  : { tenant: 'Tenant', pms: 'Property software', crm: 'CRM', accounting: 'Accounting', vendor: 'Vendor', owner: 'Owner', report: 'Monthly report', approved: 'Approved' };
+const steps = [lang === 'fr' ? 'Accueil' : 'Start', ...d.chapters.map((c) => c[0])];
+---
+<script is:inline>document.documentElement.classList.add('story-js');</script>
+<section class="story" data-story data-labels={JSON.stringify(labels)} style={`--n:${d.chapters.length + 1}`} aria-label={d.scroll}>
+  <div class="story-pin">
+    <canvas class="story-canvas" aria-hidden="true"></canvas>
+    <div class="story-shade" aria-hidden="true"></div>
+    <div class="container story-ui">
+      <div class="story-panel story-hero is-active" data-i="0">
+        <div class="eyebrow">{d.eyebrow}</div>
+        <h1 class="h1" set:html={d.h1} />
+        <p class="lead">{d.lead}</p>
+        <div class="cta-row">
+          <a class="btn btn-light btn-lg" href={routes.book[lang]}>{d.cta} <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light btn-lg" href={routes.how[lang]}>{d.cta2}</a>
+        </div>
+        <ul class="hero-meta">{d.meta.map((m) => <li>{m}</li>)}</ul>
+        <p class="story-hint" aria-hidden="true"><span></span>{d.scroll}</p>
+      </div>
+      {d.chapters.map(([k, t, p, kind, tag], i) => (
+        <div class="story-panel" data-i={i + 1}>
+          <div class="eyebrow"><span class="n">{String(i + 1).padStart(2, '0')} / {String(d.chapters.length).padStart(2, '0')}</span> {k}</div>
+          <h2 class="story-h">{t}</h2>
+          <p>{p}</p>
+          <span class={`tag tag-${kind}`}>{tag}</span>
+          {i === d.chapters.length - 1 && <div class="cta-row" style="margin-top:24px"><a class="btn btn-light" href={routes.book[lang]}>{d.endCta} <span class="arr" aria-hidden="true">→</span></a></div>}
+        </div>
+      ))}
+      <ol class="story-rail" aria-label={d.rail}>
+        {steps.map((s, i) => <li data-i={i} class={i === 0 ? 'is-active' : undefined}><span>{s}</span></li>)}
+      </ol>
+      <p class="story-note">{ui[lang].illustrative}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-story]');
+  if (root) {
+    const canvas = root.querySelector<HTMLCanvasElement>('.story-canvas')!;
+    const panels = [...root.querySelectorAll<HTMLElement>('.story-panel')];
+    const rail = [...root.querySelectorAll<HTMLElement>('.story-rail li')];
+    const n = panels.length - 1;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobile = matchMedia('(max-width: 760px)').matches;
+    let story: { setProgress(v: number): void; setVisible(v: boolean): void } | null = null;
+    let active = -1;
+
+    const progress = () => {
+      const r = root.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      return total > 0 ? Math.min(1, Math.max(0, -r.top / total)) * n : 0;
+    };
+    const update = () => {
+      const p = progress();
+      story?.setProgress(p);
+      const idx = Math.min(n, Math.floor(p + 0.35));
+      if (idx !== active) {
+        active = idx;
+        panels.forEach((el, k) => el.classList.toggle('is-active', k === idx));
+        rail.forEach((el, k) => { el.classList.toggle('is-active', k === idx); el.classList.toggle('is-done', k < idx); });
+      }
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    rail.forEach((el, k) => el.addEventListener('click', () => {
+      const r = root.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      window.scrollTo({ top: window.scrollY + r.top + (total * k) / n + 2, behavior: reduced ? 'auto' : 'smooth' });
+    }));
+
+    const supportsGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
+    if (!supportsGL) {
+      root.classList.add('no-gl');
+    } else {
+      const start = () => import('../scripts/story-scene').then(({ createStory }) => {
+        story = createStory(canvas, JSON.parse(root.dataset.labels!), { reduced, mobile });
+        story.setProgress(progress());
+        root.classList.add('gl-ready');
+        new IntersectionObserver(([e]) => story?.setVisible(e.isIntersecting)).observe(root);
+      }).catch(() => root.classList.add('no-gl'));
+      if ('requestIdleCallback' in window) (window as any).requestIdleCallback(start, { timeout: 1200 }); else setTimeout(start, 300);
+    }
+  }
+</script>

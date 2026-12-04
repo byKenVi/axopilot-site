@@ -6,7 +6,7 @@ const t = ui[lang];
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
 // Le blogue n'existe qu'en français : depuis le blogue, l'anglais mène à l'accueil anglais.
 const switchHref = page && page !== 'blog' ? routes[page][other] : routes.home[other];
-const links = (['pm', 'how', 'about', 'contact'] as const).map((k) => ({ k, href: routes[k][lang], label: t.nav[k] }));
+const links = (['pm', 'crm', 'how', 'about', 'contact'] as const).map((k) => ({ k, href: routes[k][lang], label: t.nav[k] }));
 ---
 <header class="site-head">
   <div class="nav">

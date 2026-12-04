@@ -2,8 +2,8 @@ export const SITE = {
   name: 'AxioPilot',
   url: 'https://axiopilot.com',
   title: {
-    fr: 'AxioPilot · Automatisation pour sociétés de gestion immobilière',
-    en: 'AxioPilot · Automation for property management companies',
+    fr: 'Automatisation pour la gestion immobilière et les CRM | AxioPilot',
+    en: 'Property Management & CRM Automation | AxioPilot',
   },
   description: {
     fr: "AxioPilot aide les sociétés de gestion immobilière à éliminer les tâches manuelles et les ruptures de processus entre leurs logiciels, leurs équipes, leurs locataires et leurs prestataires.",
