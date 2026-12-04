@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Story from '../components/Story.astro';
 import ToolStrip from '../components/ToolStrip.astro';
+import FlowMap from '../components/FlowMap.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../i18n';
 interface Props { lang: Lang }
@@ -22,6 +23,8 @@ const d = {
       ['Spécialité', 'Gestion immobilière', 'Demandes retranscrites, relances des fournisseurs, approbations des propriétaires, rapports : on automatise ce que votre logiciel de gestion ne couvre pas.', ['Demandes', 'Fournisseurs', 'Approbations', 'Rapports'], 'pm'],
       ['Savoir-faire', 'Automatisation CRM', 'Zoho CRM, HubSpot, Monday ou un autre : on automatise votre CRM et on le relie à vos logiciels, vos formulaires et vos courriels.', ['Zoho CRM', 'HubSpot', 'Monday', 'Make', 'n8n'], 'crm'],
     ],
+    statsL: 'Nos engagements', statsE: 'Nos engagements', statsT: 'Simple à commencer, sans surprise.',
+    stats: [['30', 'min', 'Un premier appel gratuit pour voir si ça vaut la peine.'], ['0', '', 'logiciel à remplacer : on part de vos outils.'], ['1', '', 'prix fixe, écrit avant de commencer.'], ['5', '', 'étapes claires, un seul interlocuteur.']],
     whoEyebrow: 'Pour qui',
     whoTitle: 'Conçu pour les équipes de gestion immobilière qui travaillent déjà avec un logiciel.',
     who: [
@@ -80,6 +83,8 @@ const d = {
       ['Specialty', 'Property management', 'Retyped requests, chasing contractors, owner approvals, reports: we automate what your property software doesn’t cover.', ['Requests', 'Vendors', 'Approvals', 'Reports'], 'pm'],
       ['Know-how', 'CRM automation', 'Zoho CRM, HubSpot, Monday or another: we automate your CRM and connect it to your software, forms and email.', ['Zoho CRM', 'HubSpot', 'Monday', 'Make', 'n8n'], 'crm'],
     ],
+    statsL: 'Our commitments', statsE: 'Our commitments', statsT: 'Easy to start, no surprises.',
+    stats: [['30', 'min', 'A free first call to see whether it’s worth it.'], ['0', '', 'software to replace: we start from your tools.'], ['1', '', 'fixed price, in writing, before we start.'], ['5', '', 'clear steps, one point of contact.']],
     whoEyebrow: 'Who it’s for',
     whoTitle: 'Built for property management teams that already run on software.',
     who: [
@@ -156,6 +161,15 @@ const faqLd = {
     </div>
   </section>
 
+  <section class="section band-ink" aria-label={d.statsL}>
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">{d.statsE}</div><h2 class="h2">{d.statsT}</h2></div>
+      <div class="stats">
+        {d.stats.map(([n, unit, p]) => <div class="stat"><span class="n"><span data-count={n}>{n}</span>{unit && <small>{unit}</small>}</span><p>{p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
   <section class="section band" aria-labelledby="who-t">
     <div class="container">
       <div class="section-head">
@@ -188,7 +202,8 @@ const faqLd = {
         <div class="eyebrow"><span class="n">04</span> {d.howEyebrow}</div>
         <h2 id="how-t" class="h2">{d.howTitle}</h2>
       </div>
-      <div class="grid g3">
+      <FlowMap lang={lang} />
+      <div class="grid g3" style="margin-top:48px">
         {d.how.map(([n, t, p]) => <div class="card card-hover"><span class="k">{n}</span><h3>{t}</h3><p>{p}</p></div>)}
       </div>
     </div>

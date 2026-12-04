@@ -89,5 +89,9 @@ const ld = [org, ...(page === 'home' ? [website] : []), ...(crumbs && !hasCrumbs
     <slot />
   </main>
   <Footer lang={lang} />
+  <script>
+    import { initMotion } from '../scripts/motion';
+    initMotion();
+  </script>
 </body>
 </html>
