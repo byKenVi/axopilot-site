@@ -23,8 +23,8 @@ vérifier qu'aucun article publié ne vise déjà le même mot-clé.
 | 5 | publié 2026-11-26 (make-ou-zapier-agence) | make ou zapier agence | Comparatif honnête pour une agence de 10 à 50 personnes (prix en CAD) | onboarding, rapport client |
 | 6 | publié 2026-12-01 (feuille-de-temps-agence) | feuille de temps agence | Faire remplir les feuilles de temps sans police interne | heures non facturables |
 | 7 | publié 2026-12-03 (brief-client-agence) | brief client agence | Formulaire de brief qui alimente directement le projet | onboarding, soumission |
-| 8 | à écrire | approbation livrables client | Réduire les allers-retours de révisions et les approbations perdues | dépassement de mandat |
-| 9 | à écrire | clickup agence | Structure ClickUp type pour une agence (espaces, gabarits, automatisations) | onboarding, brief |
+| 8 | publié 2026-12-08 (approbation-livrables-client) | approbation livrables client | Réduire les allers-retours de révisions et les approbations perdues | dépassement de mandat |
+| 9 | publié 2026-12-10 (clickup-agence) | clickup agence | Structure ClickUp type pour une agence (espaces, gabarits, automatisations) | onboarding, brief |
 | 10 | à écrire | réunion de suivi client | Remplacer le statut hebdo par une mise à jour automatique | rapport client |
 | 11 | à écrire | taux d'utilisation agence | Mesurer et améliorer le taux d'utilisation de l'équipe | heures non facturables, feuille de temps |
 | 12 | à écrire | mandat récurrent agence | Suivre la consommation d'heures d'un retainer en temps réel | rentabilité, dépassement |

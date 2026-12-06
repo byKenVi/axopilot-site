@@ -66,7 +66,7 @@ Quinze heures « de rien du tout » font perdre 13,5 points de marge. Sur 12 moi
 ## Les 5 signaux qui annoncent un dépassement
 
 1. **Les heures consommées avancent plus vite que le calendrier.** À mi-mois, le mandat a déjà utilisé 70 % de son budget d'heures.
-2. **Les rondes de révision se multiplient.** Une troisième ronde sur un livrable qui en prévoyait deux.
+2. **Les rondes de révision se multiplient.** Une troisième ronde sur un livrable qui en prévoyait deux. Notre guide sur l'[approbation des livrables client](/blogue/approbation-livrables-client/) montre comment compter les rondes dès le premier envoi.
 3. **De nouveaux interlocuteurs apparaissent.** Le directeur des ventes du client donne son avis sur une campagne déjà approuvée par la responsable marketing.
 4. **Les demandes commencent par « en passant » ou « rapidement ».** Ce vocabulaire signale presque toujours du travail hors mandat.
 5. **L'équipe ne sait plus dire ce qui est inclus.** Si votre designer doit demander au chargé de compte si une tâche est prévue, le mandat n'est pas assez clair.

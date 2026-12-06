@@ -80,7 +80,7 @@ Un dossier Google Drive ou SharePoint est créé avec votre arborescence standar
 
 ### 4. Le projet dans votre outil de gestion
 
-Votre gabarit Asana, ClickUp ou Monday est copié, renommé au nom du client, et toutes les échéances sont calculées à partir de la date de démarrage. Les tâches sont assignées à l'équipe prévue. **Automatisable à 100 %.**
+Votre gabarit Asana, ClickUp ou Monday est copié, renommé au nom du client, et toutes les échéances sont calculées à partir de la date de démarrage. Les tâches sont assignées à l'équipe prévue. Si vous partez de zéro, notre [structure ClickUp type pour une agence](/blogue/clickup-agence/) donne les espaces, statuts et gabarits à créer. **Automatisable à 100 %.**
 
 ### 5. Le courriel de bienvenue
 
