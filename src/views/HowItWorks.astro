@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { routes, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const d = {
+  fr: {
+    title: 'Comment ça marche',
+    desc: 'La méthode AxioPilot : appel découverte, diagnostic et vérification technique, proposition à prix fixe, sprint de mise en place et suivi mensuel.',
+    eyebrow: 'Méthode',
+    h1: 'Comment on automatise un processus, du premier appel au suivi.',
+    lead: 'Un processus à la fois, vérifié avant d’être promis, livré à prix fixe. Vous savez à chaque étape ce qui se passe et ce que ça coûte.',
+    steps: [
+      ['Appel découverte', '30 minutes · gratuit', 'On fait le tour de vos logiciels, de votre équipe et des tâches qui reviennent chaque semaine.', ['Quels outils vous utilisez et comment', 'Les 2 ou 3 tâches qui prennent le plus de temps', 'Si une automatisation vaut la peine, ou non']],
+      ['Diagnostic et vérification technique', 'Quelques jours', 'On vérifie ce que vos outils permettent réellement avant de proposer quoi que ce soit.', ['API, exports et intégrations disponibles', 'Niveau d’accès et limites de votre abonnement', 'Voie d’intégration : Make, Zapier, n8n ou API directe', 'Sécurité, confidentialité et coût des outils tiers']],
+      ['Proposition à prix fixe', 'Par écrit', 'Vous recevez le périmètre, le délai, le prix et ce dont on a besoin de vous. Rien ne commence sans votre accord.', ['Ce qui sera automatisé, et ce qui ne le sera pas', 'Délai de livraison', 'Prix fixe et modalités']],
+      ['Sprint de mise en place', 'Délai écrit dans la proposition', 'On construit, on teste avec des données fictives quand c’est possible, puis avec votre équipe.', ['Points d’étape courts', 'Tests avant la mise en service', 'Documentation et formation']],
+      ['Suivi mensuel', 'Forfait mensuel', 'On surveille les automatisations, on corrige ce qui casse et on ajuste quand vos processus changent.', ['Surveillance et corrections', 'Petits ajustements', 'Bilan de ce qui a changé pour l’équipe']],
+    ],
+    needE: 'Ce dont on a besoin de vous', needT: 'Peu de temps, au bon moment.',
+    need: [
+      ['Une personne de référence', 'Quelqu’un qui connaît le processus et peut répondre à nos questions.'],
+      ['Des accès limités', 'Uniquement ce qui est nécessaire, retirés à la fin si vous le demandez.'],
+      ['Une validation', 'Une relecture avant la mise en service.'],
+    ],
+    rulesE: 'Nos engagements', rulesT: 'Ce qu’on fait, et ce qu’on ne fait pas.',
+    rules: [
+      ['On ne vend pas ce que votre logiciel fait déjà', 'Si une fonction existe dans votre abonnement, on vous la montre.'],
+      ['Aucune intégration promise sans vérification', 'L’API, les accès et l’abonnement sont vérifiés d’abord.'],
+      ['Prix fixe, écrit avant de commencer', 'Pas de facturation à l’heure qui dérape.'],
+      ['Accès minimum et Loi 25', 'Vos données restent dans vos outils.'],
+      ['Tout est documenté', 'Votre équipe sait ce qui tourne et pourquoi.'],
+      ['Vos données restent à vous', 'Rien n’est revendu ni réutilisé ailleurs.'],
+    ],
+  },
+  en: {
+    title: 'How it works',
+    desc: 'The AxioPilot method: discovery call, diagnosis and technical check, fixed-price proposal, implementation sprint and monthly support.',
+    eyebrow: 'Method',
+    h1: 'How we automate a process, from the first call to ongoing support.',
+    lead: 'One process at a time, checked before it is promised, delivered at a fixed price. At every step you know what is happening and what it costs.',
+    steps: [
+      ['Discovery call', '30 minutes · free', 'We go over your software, your team and the tasks that come back every week.', ['Which tools you use and how', 'The 2 or 3 tasks that take the most time', 'Whether automation is worth it, or not']],
+      ['Diagnosis and technical check', 'A few days', 'We check what your tools actually allow before proposing anything.', ['Available API, exports and integrations', 'Access level and plan restrictions', 'Integration route: Make, Zapier, n8n or direct API', 'Security, privacy and third-party costs']],
+      ['Fixed-price proposal', 'In writing', 'You get the scope, timeline, price and what we need from you. Nothing starts without your OK.', ['What will be automated, and what won’t', 'Delivery timeline', 'Fixed price and terms']],
+      ['Implementation sprint', 'Timeline set in the proposal', 'We build, test with fictional data whenever possible, then with your team.', ['Short check-ins', 'Testing before go-live', 'Documentation and training']],
+      ['Monthly support', 'Monthly plan', 'We monitor the automations, fix what breaks and adjust as your processes change.', ['Monitoring and fixes', 'Small adjustments', 'Review of what changed for the team']],
+    ],
+    needE: 'What we need from you', needT: 'Little time, at the right moment.',
+    need: [
+      ['One point of contact', 'Someone who knows the process and can answer our questions.'],
+      ['Limited access', 'Only what is needed, removed at the end if you ask.'],
+      ['A sign-off', 'A review before go-live.'],
+    ],
+    rulesE: 'Our commitments', rulesT: 'What we do, and what we don’t.',
+    rules: [
+      ['We don’t sell what your software already does', 'If your plan includes a feature, we show it to you.'],
+      ['No integration promised without a check', 'API, access and plan are verified first.'],
+      ['Fixed price, in writing, before we start', 'No hourly billing that drifts.'],
+      ['Minimum access, privacy law respected', 'Your data stays in your tools.'],
+      ['Everything is documented', 'Your team knows what runs and why.'],
+      ['Your data stays yours', 'Nothing is resold or reused elsewhere.'],
+    ],
+  },
+}[lang];
+---
+<Base lang={lang} page="how" title={d.title} description={d.desc}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">{d.eyebrow}</div>
+      <h1 class="h1" style="margin-top:22px;max-width:20ch">{d.h1}</h1>
+      <p class="lead">{d.lead}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(40px,5vw,64px)">
+    <div class="container">
+      <ol class="steps">
+        {d.steps.map(([t, dur, p, items]) => (
+          <li>
+            <div><h3>{t}</h3><span class="dur">{dur}</span></div>
+            <p>{p}</p>
+            <ul>{(items as string[]).map((x) => <li>{x}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="need">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">{d.needE}</div>
+        <h2 id="need" class="h2">{d.needT}</h2>
+      </div>
+      <div class="grid g3">{d.need.map(([t, p]) => <div class="card"><h3>{t}</h3><p>{p}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="rules">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">{d.rulesE}</div>
+        <h2 id="rules" class="h2">{d.rulesT}</h2>
+      </div>
+      <ul class="rules">{d.rules.map(([b, s]) => <li><div><b>{b}</b><span>{s}</span></div></li>)}</ul>
+      <p style="margin-top:36px"><a class="link" href={routes.pm[lang]}>{lang === 'fr' ? 'Voir l’offre pour la gestion immobilière' : 'See the property management offer'} →</a></p>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>

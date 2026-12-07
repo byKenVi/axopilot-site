@@ -1,29 +1,40 @@
 ---
 import { SITE, bookingHref } from '../consts';
+import { routes, ui, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
 ---
-<footer class="site-foot on-blue">
-  <div class="foot-inner">
-    <div class="foot-top">
-      <div class="foot-col">
-        <p class="foot-k">Contact</p>
-        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        <a href={bookingHref}>Réserver un appel</a>
-      </div>
-      <div class="foot-col">
-        <p class="foot-k">Site</p>
-        <a href="/#automatisations">Ce qu'on automatise</a>
-        <a href="/#histoire">Comment ça marche</a>
-        <a href="/#offre">L'offre</a>
-        <a href="/blogue/">Blogue</a>
-      </div>
-      <div class="foot-col">
-        <p class="foot-k">Légal</p>
-        <a href="/politique-de-confidentialite/">Politique de confidentialité</a>
-        <a href="/mentions-legales/">Mentions légales</a>
-        {SITE.linkedin && <a href={SITE.linkedin} rel="me">LinkedIn</a>}
-      </div>
+<footer class="site-foot">
+  <div class="container foot-inner">
+    <div class="foot-brand">
+      <img src="/logo-wordmark-white.png" alt="AxioPilot" width="358" height="50">
+      <p>{t.footer.tagline}</p>
     </div>
-    <p class="foot-word" aria-hidden="true">AxioPilot</p>
-    <div class="foot-bottom"><span>© {new Date().getFullYear()} AxioPilot</span><span>Automatiser · Simplifier · Accélérer</span></div>
+    <div class="foot-col">
+      <p class="foot-k">{t.footer.contact}</p>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href={bookingHref}>{t.cta}</a>
+      <span class="foot-note">{t.footer.hours}</span>
+    </div>
+    <div class="foot-col">
+      <p class="foot-k">{t.footer.site}</p>
+      <a href={routes.pm[lang]}>{t.nav.pm}</a>
+      <a href={routes.crm[lang]}>{t.nav.crm}</a>
+      <a href={routes.how[lang]}>{t.nav.how}</a>
+      <a href={routes.about[lang]}>{t.nav.about}</a>
+      <a href={routes.contact[lang]}>{t.nav.contact}</a>
+      <a href={routes.blog[lang]}>{t.footer.blog}</a>
+    </div>
+    <div class="foot-col">
+      <p class="foot-k">{t.footer.legal}</p>
+      <a href={routes.privacy[lang]}>{t.footer.privacy}</a>
+      <a href={routes.legal[lang]}>{t.footer.legalNotice}</a>
+      {SITE.linkedin && <a href={SITE.linkedin} rel="me">LinkedIn</a>}
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>© {new Date().getFullYear()} AxioPilot</span>
+    <a href={routes.home[lang === 'fr' ? 'en' : 'fr']}>{t.switchLabel}</a>
   </div>
 </footer>

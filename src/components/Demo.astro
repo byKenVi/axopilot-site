@@ -1,0 +1,46 @@
+---
+// Démonstration illustrative (données fictives).
+// Scénario B « entre les outils » recommandé par l'étude des logiciels de gestion
+// (30 nov. 2026). Choix final prévu le 19 déc. selon les réponses des prospects.
+// Ne jamais montrer : réception d'appels 24/7, chatbot locataire, tri des demandes
+// d'entretien, sélection des locataires, perception des loyers (déjà couverts).
+import { ui, type Lang } from '../i18n';
+interface Props { lang: Lang; showTodo?: boolean }
+const { lang, showTodo = false } = Astro.props;
+const d = {
+  fr: {
+    title: 'Exemple : une demande qui traverse vos outils, du courriel au locataire',
+    steps: [
+      ['Réception', 'Demande reçue', 'Un locataire de l’immeuble fictif « 1250, rue Exemple » écrit par courriel ou par votre formulaire web.', 'De : locataire, app. 4\nObjet : fuite sous l’évier'],
+      ['Registre', 'Demande consignée', 'La demande est inscrite dans un registre avec l’immeuble, le logement et un statut. Personne ne la retape.', 'Statut : ouverte\nResponsable : gestionnaire'],
+      ['Fournisseur', 'Relances automatiques', 'Le fournisseur est relancé pour la soumission, la date, puis la confirmation de fin des travaux.', 'Plomberie Démo inc.\nSoumission : 2 840 $'],
+      ['Approbation', 'Le propriétaire décide', 'Au-delà du seuil fixé par la société, le propriétaire ou le conseil reçoit un résumé et approuve par un lien. Relance seule après 48 h.', 'Seuil : 1 500 $\nApprouver · Refuser'],
+      ['Suivi', 'Locataire informé', 'Le locataire reçoit la date d’intervention et le registre se met à jour.', 'Statut : planifiée\nAvis : locataire'],
+    ],
+    note: 'Société et données fictives. Le branchement à votre logiciel de gestion n’est pas présumé : l’accès (API, exports, intégrations) dépend de votre abonnement et se vérifie avec vous, client par client.',
+    todo: 'Scénario provisoire : choix final prévu le 19 décembre selon les réponses des prospects.',
+  },
+  en: {
+    title: 'Example: a request travelling across your tools, from email to tenant',
+    steps: [
+      ['Intake', 'Request received', 'A tenant of the fictional building “1250 Example St.” writes by email or through your web form.', 'From: tenant, unit 4\nSubject: leak under sink'],
+      ['Register', 'Request logged', 'The request is logged in a register with building, unit and status. Nobody retypes it.', 'Status: open\nOwner: manager'],
+      ['Vendor', 'Automatic follow-ups', 'The contractor is chased for the quote, the date, then the completion confirmation.', 'Demo Plumbing Inc.\nQuote: $2,840'],
+      ['Approval', 'The owner decides', 'Above the company’s threshold, the owner or board gets a summary and approves through a link. Reminder after 48 h.', 'Threshold: $1,500\nApprove · Decline'],
+      ['Follow-through', 'Tenant informed', 'The tenant gets the visit date and the register updates.', 'Status: scheduled\nNotice: tenant'],
+    ],
+    note: 'Fictional company and data. Connection to your property software is not assumed: access (API, exports, integrations) depends on your plan and is checked with you, client by client.',
+    todo: 'Provisional scenario: final choice planned for December 19 based on prospect replies.',
+  },
+}[lang];
+---
+<figure class="demo" style="margin:0">
+  <div class="demo-bar"><b>{d.title}</b><span class="tag tag-ill">{ui[lang].illustrative}</span></div>
+  <div class="demo-body demo-5">
+    {d.steps.map(([k, t, p, c]) => (
+      <div class="demo-step"><span class="k">{k}</span><b>{t}</b><p>{p}</p><code>{c}</code></div>
+    ))}
+  </div>
+  <figcaption class="demo-note">{d.note}</figcaption>
+</figure>
+{showTodo && <p class="placeholder" style="margin-top:16px">{d.todo}</p>}

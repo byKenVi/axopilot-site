@@ -1,0 +1,233 @@
+---
+import Base from '../layouts/Base.astro';
+import Story from '../components/Story.astro';
+import ToolStrip from '../components/ToolStrip.astro';
+import FlowMap from '../components/FlowMap.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { routes, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const r = (k: keyof typeof routes) => routes[k][lang];
+
+const d = {
+  fr: {
+    eyebrow: 'Automatisation pour la gestion immobilière',
+    h1: 'Nous automatisons les tâches manuelles que votre logiciel de gestion immobilière <em>ne couvre pas</em>.',
+    lead: 'AxioPilot aide les sociétés de gestion immobilière à éliminer les ressaisies, les relances et les transferts manuels entre <strong>leurs logiciels, leurs équipes, leurs locataires et leurs prestataires</strong>. Vos outils actuels restent en place.',
+    cta: 'Réserver un appel de 30 min', cta2: 'Voir notre méthode',
+    meta: ['Gratuit et sans engagement', 'Vos logiciels restent en place', 'Faisabilité vérifiée avant toute proposition'],
+    offE: 'Ce qu’on fait',
+    offT: 'Deux expertises, une même méthode.',
+    offL: 'La gestion immobilière est notre spécialité. L’automatisation de CRM est le savoir-faire qu’on met au service de vos outils.',
+    off: [
+      ['Spécialité', 'Gestion immobilière', 'Demandes retranscrites, relances des fournisseurs, approbations des propriétaires, rapports : on automatise ce que votre logiciel de gestion ne couvre pas.', ['Demandes', 'Fournisseurs', 'Approbations', 'Rapports'], 'pm'],
+      ['Savoir-faire', 'Automatisation CRM', 'Zoho CRM, HubSpot, Monday ou un autre : on automatise votre CRM et on le relie à vos logiciels, vos formulaires et vos courriels.', ['Zoho CRM', 'HubSpot', 'Monday', 'Make', 'n8n'], 'crm'],
+    ],
+    statsL: 'Nos engagements', statsE: 'Nos engagements', statsT: 'Simple à commencer, sans surprise.',
+    stats: [['30', 'min', 'Un premier appel gratuit pour voir si ça vaut la peine.'], ['0', '', 'logiciel à remplacer : on part de vos outils.'], ['1', '', 'prix fixe, écrit avant de commencer.'], ['5', '', 'étapes claires, un seul interlocuteur.']],
+    whoEyebrow: 'Pour qui',
+    whoTitle: 'Conçu pour les équipes de gestion immobilière qui travaillent déjà avec un logiciel.',
+    who: [
+      ['Sociétés de gestion immobilière', 'Résidentiel, copropriété ou commercial, de 5 à 100 employés, au Québec et ailleurs au Canada.'],
+      ['Déjà équipées', 'Yardi, Buildium, AppFolio, Rent Manager ou un autre outil : on travaille avec ce que vous avez.'],
+      ['Encore des tâches à la main', 'Votre équipe ressaisit, relance ou compile des informations que personne n’a automatisées.'],
+    ],
+    probEyebrow: 'Ce qu’on cherche avec vous',
+    probTitle: 'Le logiciel fait beaucoup. Il reste souvent du travail entre les outils.',
+    probLead: 'Chaque société est différente. Ce sont des questions qu’on vérifie avec vous, pas des problèmes qu’on suppose.',
+    probs: [
+      ['Demandes retranscrites', 'Des demandes reçues par courriel, par téléphone ou par votre formulaire web sont-elles retapées et suivies à la main ?'],
+      ['Relances des fournisseurs', 'Qui relance pour la soumission, la date, la fin des travaux et la facture, et combien de fois par semaine ?'],
+      ['Approbations par courriel', 'Les dépenses à faire approuver par les propriétaires ou le conseil attendent-elles dans des fils de courriels ?'],
+      ['Rapports aux propriétaires', 'Des rapports sont-ils montés à la main à partir de plusieurs sources, chaque mois ?'],
+      ['Double saisie', 'Les mêmes informations sont-elles entrées dans le logiciel de gestion, la comptabilité et Excel ?'],
+      ['Échéances des fournisseurs', 'Les assurances et licences qui expirent sont-elles suivies à la main ?'],
+    ],
+    probMore: 'Voir les 10 points qu’on examine',
+    howEyebrow: 'Notre approche',
+    howTitle: 'On complète vos outils. On ne les remplace pas.',
+    how: [
+      ['01', 'On part de vos outils', 'On cartographie vos logiciels, vos équipes et vos échanges avec locataires et fournisseurs. Rien à migrer, rien à réapprendre.'],
+      ['02', 'On vérifie avant de promettre', 'API, niveau d’accès, limites de votre abonnement, passage par Make, Zapier, n8n ou une API directe, sécurité et coût des outils tiers.'],
+      ['03', 'On livre une automatisation précise', 'Un processus à la fois, testé, documenté et compris par votre équipe, puis suivi chaque mois.'],
+    ],
+    resEyebrow: 'Ce que vous obtenez',
+    resTitle: 'Des résultats concrets, mesurés avec vous.',
+    res: [
+      ['Une liste claire', 'Les tâches manuelles de votre équipe, avec le temps qu’elles prennent selon vous.'],
+      ['Une proposition à prix fixe', 'Le périmètre, le délai et le prix écrits avant de commencer. Pas de facture surprise.'],
+      ['Moins de travail en double', 'Les ressaisies, relances et transferts choisis ensemble se font sans intervention.'],
+      ['Un suivi', 'On surveille, on ajuste et on vous dit ce que l’automatisation a réellement changé.'],
+    ],
+    resCta: 'Voir l’offre pour la gestion immobilière',
+    faqTitle: 'Questions fréquentes',
+    faq: [
+      ['Remplacez-vous notre logiciel de gestion ?', 'Non. AxioPilot travaille autour de vos outils actuels. Si votre logiciel fait déjà une tâche, on vous le dit et on ne la vend pas.'],
+      ['Est-ce que ça fonctionne avec Yardi, Buildium ou AppFolio ?', 'Ça dépend de votre abonnement et des accès disponibles (API, exports, intégrations). On le vérifie avant toute proposition et on ne promet jamais une intégration avant cette vérification.'],
+      ['Et nos données ?', 'On demande le minimum d’accès nécessaire, on travaille avec des données fictives pendant les tests quand c’est possible et on respecte la Loi 25. Vos données restent dans vos outils.'],
+      ['Combien ça coûte ?', 'Le prix est fixe et dépend du processus à automatiser. Il est établi après l’appel de découverte, par écrit, avant le début des travaux.'],
+      ['Travaillez-vous avec Zoho, HubSpot ou Monday ?', 'Oui, entre autres. On automatise les CRM et on les relie à vos autres logiciels, après avoir vérifié ce que votre forfait permet (API, intégrations).'],
+      ['Comment travaillez-vous ?', 'À distance, de 9 h à 17 h, heure de Montréal. En français, ou en anglais avec notre associé anglophone. Par visioconférence, téléphone et courriel.'],
+    ],
+  },
+  en: {
+    eyebrow: 'Automation for property management',
+    h1: 'We automate the manual tasks your property management software <em>doesn’t cover</em>.',
+    lead: 'AxioPilot helps property management companies eliminate retyping, follow-ups and manual transfers between <strong>their existing software, teams, tenants and vendors</strong>. Your current tools stay in place.',
+    cta: 'Book a 30-min call', cta2: 'See how we work',
+    meta: ['Free, no commitment', 'Your software stays in place', 'Feasibility checked before any proposal'],
+    offE: 'What we do',
+    offT: 'Two areas of expertise, one method.',
+    offL: 'Property management is our specialty. CRM automation is the know-how we bring to your tools.',
+    off: [
+      ['Specialty', 'Property management', 'Retyped requests, chasing contractors, owner approvals, reports: we automate what your property software doesn’t cover.', ['Requests', 'Vendors', 'Approvals', 'Reports'], 'pm'],
+      ['Know-how', 'CRM automation', 'Zoho CRM, HubSpot, Monday or another: we automate your CRM and connect it to your software, forms and email.', ['Zoho CRM', 'HubSpot', 'Monday', 'Make', 'n8n'], 'crm'],
+    ],
+    statsL: 'Our commitments', statsE: 'Our commitments', statsT: 'Easy to start, no surprises.',
+    stats: [['30', 'min', 'A free first call to see whether it’s worth it.'], ['0', '', 'software to replace: we start from your tools.'], ['1', '', 'fixed price, in writing, before we start.'], ['5', '', 'clear steps, one point of contact.']],
+    whoEyebrow: 'Who it’s for',
+    whoTitle: 'Built for property management teams that already run on software.',
+    who: [
+      ['Property management companies', 'Residential, condo or commercial, 5 to 100 employees, in Quebec and across Canada.'],
+      ['Already equipped', 'Yardi, Buildium, AppFolio, Rent Manager or another tool: we work with what you have.'],
+      ['Still doing tasks by hand', 'Your team retypes, chases or compiles information nobody has automated yet.'],
+    ],
+    probEyebrow: 'What we look for with you',
+    probTitle: 'Your software does a lot. Work often remains between the tools.',
+    probLead: 'Every company is different. These are questions we check with you, not problems we assume.',
+    probs: [
+      ['Retyped requests', 'Are requests received by email, phone or your own web form retyped and tracked by hand?'],
+      ['Chasing contractors', 'Who chases quotes, dates, completion and invoices, and how many times a week?'],
+      ['Approvals by email', 'Do expenses awaiting owner or board approval sit in email threads?'],
+      ['Owner reports', 'Are reports assembled by hand from several sources every month?'],
+      ['Double entry', 'Is the same information entered in property software, accounting and Excel?'],
+      ['Vendor deadlines', 'Are expiring insurance and licences tracked by hand?'],
+    ],
+    probMore: 'See the 10 points we review',
+    howEyebrow: 'Our approach',
+    howTitle: 'We complement your tools. We don’t replace them.',
+    how: [
+      ['01', 'We start from your tools', 'We map your software, your teams and your exchanges with tenants and vendors. Nothing to migrate, nothing to relearn.'],
+      ['02', 'We check before we promise', 'API, access level, plan restrictions, Make, Zapier, n8n or direct API, security and the cost of third-party tools.'],
+      ['03', 'We deliver one precise automation', 'One process at a time: tested, documented, understood by your team, then monitored every month.'],
+    ],
+    resEyebrow: 'What you get',
+    resTitle: 'Concrete results, measured with you.',
+    res: [
+      ['A clear list', 'Your team’s manual tasks, with the time they take according to you.'],
+      ['A fixed-price proposal', 'Scope, timeline and price in writing before we start. No surprise invoice.'],
+      ['Less duplicate work', 'The retyping, follow-ups and transfers we pick together happen without anyone.'],
+      ['Ongoing support', 'We monitor, adjust and report what the automation actually changed.'],
+    ],
+    resCta: 'See the property management offer',
+    faqTitle: 'Frequently asked questions',
+    faq: [
+      ['Do you replace our property management software?', 'No. AxioPilot works around your current tools. If your software already does a task, we tell you and we don’t sell it.'],
+      ['Does it work with Yardi, Buildium or AppFolio?', 'It depends on your plan and the access available (API, exports, integrations). We check this before any proposal and never promise an integration before that check.'],
+      ['What about our data?', 'We ask for the minimum access needed, use fictional data for testing whenever possible and follow Canadian privacy law. Your data stays in your tools.'],
+      ['How much does it cost?', 'The price is fixed and depends on the process to automate. It is set in writing after the discovery call, before any work starts.'],
+      ['Do you work with Zoho, HubSpot or Monday?', 'Yes, among others. We automate CRMs and connect them to your other software, after checking what your plan allows (API, integrations).'],
+      ['How do you work?', 'Remotely, 9 am to 5 pm Eastern Time. In English with our English-speaking associate, or in French. By video call, phone and email.'],
+    ],
+  },
+}[lang];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<Base lang={lang} page="home" jsonLd={faqLd}>
+  <Story lang={lang} />
+
+  <ToolStrip lang={lang} />
+
+  <section class="section" aria-labelledby="off-t">
+    <div class="container">
+      <div class="section-head split">
+        <div><div class="eyebrow"><span class="n">01</span> {d.offE}</div><h2 id="off-t" class="h2" style="margin-top:18px">{d.offT}</h2></div>
+        <p class="lead">{d.offL}</p>
+      </div>
+      <div class="offerings">
+        {d.off.map(([k, t, p, tags, key], i) => (
+          <a class={`offering${i === 0 ? ' dark' : ''}`} href={r(key as 'pm' | 'crm')}>
+            <span class="go" aria-hidden="true">→</span>
+            <span class="k">{k}</span><h3>{t}</h3><p>{p}</p>
+            <ul>{(tags as string[]).map((x) => <li>{x}</li>)}</ul>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-ink" aria-label={d.statsL}>
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">{d.statsE}</div><h2 class="h2">{d.statsT}</h2></div>
+      <div class="stats">
+        {d.stats.map(([n, unit, p]) => <div class="stat"><span class="n"><span data-count={n}>{n}</span>{unit && <small>{unit}</small>}</span><p>{p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="who-t">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow"><span class="n">02</span> {d.whoEyebrow}</div>
+        <h2 id="who-t" class="h2">{d.whoTitle}</h2>
+      </div>
+      <div class="who">{d.who.map(([t, p]) => <div><h3>{t}</h3><p>{p}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="prob-t">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <div class="eyebrow"><span class="n">03</span> {d.probEyebrow}</div>
+          <h2 id="prob-t" class="h2" style="margin-top:18px">{d.probTitle}</h2>
+        </div>
+        <p class="lead">{d.probLead}</p>
+      </div>
+      <ol class="qlist">
+        {d.probs.map(([t, q], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><div><b>{t}</b><span>{q}</span></div></li>)}
+      </ol>
+      <p style="margin-top:28px"><a class="link" href={r('pm')}>{d.probMore} →</a></p>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="how-t">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow"><span class="n">04</span> {d.howEyebrow}</div>
+        <h2 id="how-t" class="h2">{d.howTitle}</h2>
+      </div>
+      <FlowMap lang={lang} />
+      <div class="grid g3" style="margin-top:48px">
+        {d.how.map(([n, t, p]) => <div class="card card-hover"><span class="k">{n}</span><h3>{t}</h3><p>{p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="res-t">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow"><span class="n">05</span> {d.resEyebrow}</div>
+        <h2 id="res-t" class="h2">{d.resTitle}</h2>
+      </div>
+      <div class="grid g4">
+        {d.res.map(([t, p]) => <div class="card card-hover"><h3>{t}</h3><p>{p}</p></div>)}
+      </div>
+      <p style="margin-top:28px"><a class="link" href={r('pm')}>{d.resCta} →</a></p>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="faq-t">
+    <div class="container section-head split" style="align-items:start;margin-bottom:0">
+      <h2 id="faq-t" class="h2">{d.faqTitle}</h2>
+      <div class="faq">{d.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>

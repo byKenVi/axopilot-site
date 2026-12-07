@@ -1,0 +1,124 @@
+---
+// Héros + récit au défilement (v3) : UNE demande, suivie du courriel du locataire
+// jusqu'à sa résolution. Le texte et les cartes sont en HTML (lisibles, référencés) ;
+// la scène 3D est derrière. Sans JavaScript ou avec « réduire les animations »,
+// tout s'affiche en une page normale, étape par étape.
+import { routes, ui, type Lang } from '../i18n';
+import '../styles/story.css';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const d = fr ? {
+  eyebrow: 'Automatisation pour la gestion immobilière',
+  h1: 'Nous automatisons les tâches manuelles que votre logiciel de gestion immobilière <em>ne couvre pas</em>.',
+  lead: 'Ressaisies, relances, approbations, rapports : AxioPilot relie vos logiciels, vos équipes, vos locataires et vos fournisseurs. Vos outils actuels restent en place.',
+  cta: 'Réserver un appel de 30 min', cta2: 'Voir la méthode',
+  meta: ['Gratuit et sans engagement', 'Vos logiciels restent en place', 'Faisabilité vérifiée d’abord'],
+  hint: 'Faites défiler : suivez une demande',
+  steps: [
+    ['8 h 12', 'Un locataire signale une fuite.', 'Julie, appartement 4B, écrit par courriel. Une demande simple, comme il en arrive des dizaines.'],
+    ['8 h 13', 'Le courriel tombe dans une boîte déjà pleine.', 'Quelqu’un doit le voir, le lire et le comprendre, entre tout le reste.'],
+    ['Ensuite', 'Puis tout se fait à la main.', 'Retaper la demande, relancer le plombier, attendre le propriétaire. Chaque étape attend quelqu’un.'],
+    ['Avec AxioPilot', 'Vos outils se passent la demande.', 'Elle est créée, le plombier est relancé, le propriétaire approuve en un clic. Sans remplacer votre logiciel.'],
+    ['Résultat', 'Le locataire est informé. Votre équipe vérifie au lieu de retaper.', 'Chaque étape est tracée. On mesure avec vous ce qui a réellement changé.'],
+  ],
+  badges: { unit: 'App. 4B', inbox: 'Boîte courriel', pms: 'Logiciel de gestion', vendor: 'Plombier', owner: 'Propriétaire' },
+  mail: { from: 'Julie R. · app. 4B', to: 'gestion@exemple.ca', subject: 'Fuite sous l’évier', body: 'Bonjour, depuis ce matin il y a de l’eau sous l’évier de la cuisine. Pouvez-vous envoyer quelqu’un ? Merci !', time: '8 h 12' },
+  inbox: { title: 'Boîte de réception', unread: 'non lus', rows: [['Julie R. · 4B', 'Fuite sous l’évier'], ['Plomberie Démo', 'Facture n° 2291'], ['M. Gagnon', 'Re : renouvellement 2C'], ['Toitures Démo', 'Soumission toiture'], ['Conseil du 1250', 'Ordre du jour'], ['Locataire 6A', 'Question stationnement']] },
+  manual: [['Retaper la demande dans le logiciel de gestion', 'À faire'], ['Relancer le plombier', '3e courriel, sans réponse'], ['Faire approuver la dépense', 'En attente du propriétaire']],
+  auto: [['Demande créée dans le registre', '8 h 13 · automatique'], ['Plombier contacté, date confirmée', '8 h 40 · relance automatique'], ['Dépense approuvée en un clic', '10 h 05 · propriétaire']],
+  notify: { time: '10 h 06', title: 'Courriel envoyé à Julie', body: 'Bonjour Julie, le plombier passe demain à 9 h. Nous vous confirmerons la fin des travaux.', reg: 'Demande 4B', status: 'Planifiée' },
+  end: 'Parlons de vos tâches manuelles',
+  progress: 'Progression du récit',
+} : {
+  eyebrow: 'Automation for property management',
+  h1: 'We automate the manual tasks your property management software <em>doesn’t cover</em>.',
+  lead: 'Retyping, follow-ups, approvals, reports: AxioPilot connects your software, teams, tenants and vendors. Your current tools stay in place.',
+  cta: 'Book a 30-min call', cta2: 'See the method',
+  meta: ['Free, no commitment', 'Your software stays in place', 'Feasibility checked first'],
+  hint: 'Scroll: follow one request',
+  steps: [
+    ['8:12 am', 'A tenant reports a leak.', 'Julie, unit 4B, sends an email. A simple request, one of dozens.'],
+    ['8:13 am', 'The email lands in an inbox that’s already full.', 'Someone has to see it, read it and understand it, on top of everything else.'],
+    ['Then', 'Everything happens by hand.', 'Retype the request, chase the plumber, wait for the owner. Every step waits for someone.'],
+    ['With AxioPilot', 'Your tools pass the request along.', 'It’s created, the plumber is chased, the owner approves in one click. Without replacing your software.'],
+    ['Result', 'The tenant is informed. Your team reviews instead of retyping.', 'Every step is tracked. We measure with you what actually changed.'],
+  ],
+  badges: { unit: 'Unit 4B', inbox: 'Inbox', pms: 'Property software', vendor: 'Plumber', owner: 'Owner' },
+  mail: { from: 'Julie R. · unit 4B', to: 'office@example.ca', subject: 'Leak under the sink', body: 'Hi, since this morning there’s water under the kitchen sink. Could you send someone? Thanks!', time: '8:12 am' },
+  inbox: { title: 'Inbox', unread: 'unread', rows: [['Julie R. · 4B', 'Leak under the sink'], ['Demo Plumbing', 'Invoice #2291'], ['Mr. Gagnon', 'Re: lease renewal 2C'], ['Demo Roofing', 'Roof quote'], ['1250 Board', 'Meeting agenda'], ['Tenant 6A', 'Parking question']] },
+  manual: [['Retype the request into the property software', 'To do'], ['Chase the plumber', '3rd email, no reply'], ['Get the expense approved', 'Waiting for the owner']],
+  auto: [['Request created in the register', '8:13 am · automatic'], ['Plumber contacted, date confirmed', '8:40 am · automatic follow-up'], ['Expense approved in one click', '10:05 am · owner']],
+  notify: { time: '10:06 am', title: 'Email sent to Julie', body: 'Hi Julie, the plumber is coming tomorrow at 9 am. We’ll confirm once the work is done.', reg: 'Request 4B', status: 'Scheduled' },
+  end: 'Let’s talk about your manual tasks',
+  progress: 'Story progress',
+};
+---
+<section class="story" data-story data-dark aria-label={d.hint}>
+  <canvas class="story-canvas" aria-hidden="true"></canvas>
+  <div class="story-vignette" aria-hidden="true"></div>
+
+  <div class="story-badges" aria-hidden="true">
+    {Object.entries(d.badges).map(([k, v]) => <span class="badge" data-anchor={k}><i></i>{v}</span>)}
+  </div>
+
+  <div class="container story-stage">
+    <div class="story-text">
+      <div class="story-cap story-hero" data-step="0">
+        <div class="eyebrow">{d.eyebrow}</div>
+        <h1 class="h1" data-split set:html={d.h1} />
+        <p class="lead">{d.lead}</p>
+        <div class="cta-row">
+          <a class="btn btn-light btn-lg magnetic" href={routes.book[lang]}>{d.cta} <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light btn-lg" href={routes.how[lang]}>{d.cta2}</a>
+        </div>
+        <ul class="hero-meta">{d.meta.map((m) => <li>{m}</li>)}</ul>
+      </div>
+      {d.steps.map(([time, title, sub], i) => (
+        <div class="story-cap" data-step={i + 1}>
+          <div class="cap-time"><span>{String(i + 1).padStart(2, '0')}</span>{time}</div>
+          <h2 class="cap-title" data-split>{title}</h2>
+          <p>{sub}</p>
+          {i === d.steps.length - 1 && <div class="cta-row"><a class="btn btn-light btn-lg magnetic" href={routes.book[lang]}>{d.end} <span class="arr" aria-hidden="true">→</span></a></div>}
+        </div>
+      ))}
+    </div>
+
+    <div class="story-cards">
+      <article class="scard mail" data-card="1">
+        <header><span class="avatar">J</span><div><b>{d.mail.from}</b><small>{fr ? 'À' : 'To'} : {d.mail.to}</small></div><time>{d.mail.time}</time></header>
+        <h3>{d.mail.subject}</h3>
+        <p class="typed" data-text={d.mail.body}>{d.mail.body}</p>
+      </article>
+
+      <article class="scard inbox" data-card="2">
+        <header><b>{d.inbox.title}</b><span class="count"><span data-unread>31</span> {d.inbox.unread}</span></header>
+        <ul>{d.inbox.rows.map(([a, b], i) => <li class={i === 0 ? 'is-julie' : undefined}><i></i><b>{a}</b><span>{b}</span></li>)}</ul>
+      </article>
+
+      <div class="tasks" data-card="3">
+        {d.manual.map(([t, s], i) => (
+          <article class="scard task" data-task={i}>
+            <div class="face front"><span class="num">{i + 1}</span><div><b>{t}</b><small><i class="dot red"></i>{s}</small></div><span class="clock" aria-hidden="true"></span></div>
+            <div class="face back"><span class="num ok">✓</span><div><b>{d.auto[i][0]}</b><small><i class="dot green"></i>{d.auto[i][1]}</small></div></div>
+          </article>
+        ))}
+      </div>
+
+      <article class="scard notify" data-card="5">
+        <header><span class="avatar ok">✓</span><div><b>{d.notify.title}</b><small>{d.notify.time}</small></div></header>
+        <p>{d.notify.body}</p>
+        <div class="reg"><span>{d.notify.reg}</span><span class="tag tag-auto">{d.notify.status}</span></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="story-progress" aria-label={d.progress}><span class="bar"><i></i></span><span class="lbl"><b data-step-n>00</b> / 05</span></div>
+  <p class="story-hint" aria-hidden="true"><span></span>{d.hint}</p>
+  <p class="story-note">{ui[lang].illustrative}</p>
+</section>
+
+<script>
+  import { initStory } from '../scripts/story';
+  initStory();
+</script>

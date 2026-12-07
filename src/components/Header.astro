@@ -1,33 +1,34 @@
 ---
-import { bookingHref } from '../consts';
+import { routes, ui, type Lang, type PageKey } from '../i18n';
+interface Props { lang: Lang; page?: PageKey }
+const { lang, page } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+// Le blogue n'existe qu'en français : depuis le blogue, l'anglais mène à l'accueil anglais.
+const switchHref = page && page !== 'blog' ? routes[page][other] : routes.home[other];
+const links = (['pm', 'crm', 'how', 'about', 'contact'] as const).map((k) => ({ k, href: routes[k][lang], label: t.nav[k] }));
 ---
-<header id="siteHeader">
+<header class="site-head">
   <div class="nav">
-    <a class="brand" href="/" aria-label="AxioPilot, accueil">
+    <a class="brand" href={routes.home[lang]} aria-label={`AxioPilot, ${t.home}`}>
       <img class="m" src="/logo-mark-color.png" alt="" width="222" height="154">
       <img class="w" src="/logo-wordmark-ink.png" alt="AxioPilot" width="358" height="50">
     </a>
-    <ul>
-      <li><a href="/#automatisations">Ce qu'on automatise</a></li>
-      <li><a href="/#histoire">Comment ça marche</a></li>
-      <li><a href="/#offre">L'offre</a></li>
-      <li><a href="/#faq">Questions</a></li>
-      <li><a href="/blogue/">Blogue</a></li>
-    </ul>
-    <a class="btn btn-primary" href={bookingHref}>Réserver un appel</a>
+    <nav class="nav-links" aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
+      <ul>
+        {links.map((l) => <li><a href={l.href} aria-current={page === l.k ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="nav-end">
+      <a class="lang" href={switchHref} hreflang={other} lang={ui[other].locale} aria-label={t.switchAria}>{other.toUpperCase()}</a>
+      <a class="btn btn-primary btn-sm" href={routes.book[lang]}>{t.cta}</a>
+      <details class="menu">
+        <summary aria-label={t.menu}><span></span><span></span></summary>
+        <div class="menu-panel">
+          {links.map((l) => <a href={l.href}>{l.label}</a>)}
+          <a href={routes.book[lang]} class="btn btn-primary">{t.cta}</a>
+        </div>
+      </details>
+    </div>
   </div>
 </header>
-<script>
-  const h = document.getElementById('siteHeader')!;
-  let lastY = window.scrollY;
-  const onScroll = () => {
-    const y = window.scrollY;
-    h.classList.toggle('is-scrolled', y > 24);
-    h.classList.toggle('is-hidden', y > 400 && y > lastY + 4);
-    if (y < lastY - 4 || y < 400) h.classList.remove('is-hidden');
-    lastY = y;
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  h.addEventListener('focusin', () => h.classList.remove('is-hidden'));
-  onScroll();
-</script>

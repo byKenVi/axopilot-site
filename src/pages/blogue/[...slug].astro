@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { getPosts, formatDate } from '../../lib';
-import { SITE, bookingHref } from '../../consts';
+import { SITE } from '../../consts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -44,7 +44,7 @@ if (faq.length) ld.push({
   mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 });
 ---
-<Base title={post.data.seoTitle ?? post.data.title} description={post.data.description} type="article" image={cover} jsonLd={ld} noindex={post.data.draft}>
+<Base page="blog" title={post.data.seoTitle ?? post.data.title} description={post.data.description} type="article" image={cover} jsonLd={ld} noindex={post.data.draft}>
   <article class="wrap">
     <header class="page-head">
       <div class="eyebrow">{post.data.category}{post.data.readingTime && ` · ${post.data.readingTime} min de lecture`}</div>
@@ -64,9 +64,9 @@ if (faq.length) ld.push({
       )}
       <div class="final post-cta">
         <div class="eyebrow">Passer à l'action</div>
-        <h2>Votre agence perd des heures sur ce processus ?</h2>
-        <p class="lead">En 30 minutes, on identifie ce qui peut être automatisé chez vous.</p>
-        <div><a class="btn btn-primary" href={bookingHref}>Réserver un appel →</a></div>
+        <h2>Des tâches manuelles qui reviennent chaque semaine ?</h2>
+        <p class="lead">En 30 minutes, on regarde vos outils et ce qui peut être automatisé chez vous.</p>
+        <div><a class="btn btn-primary" href="/reserver-un-appel/">Réserver un appel →</a></div>
       </div>
     </div>
   </article>

@@ -5,11 +5,11 @@ import { getPosts, formatDate } from '../../lib';
 const posts = await getPosts();
 const cover = (id: string) => (fs.existsSync(`public/blogue/${id}.png`) ? `/blogue/${id}.png` : undefined);
 ---
-<Base title="Blogue" description="Guides pratiques sur l'automatisation pour les agences marketing et web du Québec : accueil client, reporting, soumissions, outils et Loi 25.">
+<Base page="blog" title="Blogue" description="Guides pratiques pour automatiser les tâches manuelles en gestion immobilière et dans vos outils : demandes, fournisseurs, approbations, rapports, CRM et Loi 25.">
   <section class="wrap page-head">
     <div class="eyebrow">Blogue</div>
-    <h1>Guides pratiques pour agences</h1>
-    <p class="lead">Des méthodes concrètes pour automatiser les tâches répétitives de votre agence, sans changer vos outils.</p>
+    <h1>Guides pratiques d’automatisation</h1>
+    <p class="lead">Des méthodes concrètes pour éliminer les tâches répétitives entre vos logiciels, vos équipes et vos fournisseurs, sans changer vos outils.</p>
   </section>
   <section class="wrap" style="padding-bottom:40px">
     {posts.length === 0

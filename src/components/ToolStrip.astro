@@ -1,0 +1,15 @@
+---
+// Bandeau défilant des outils sur lesquels on construit (noms en texte, aucun logo).
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tools = ['Zoho CRM', 'HubSpot', 'Monday.com', 'Pipedrive', 'Salesforce', 'Make', 'Zapier', 'n8n', 'Google Workspace', 'Microsoft 365', 'ClickUp', 'Airtable', 'Tally', 'QuickBooks', 'API REST'];
+const label = lang === 'fr' ? 'Les outils sur lesquels on construit' : 'Tools we build on';
+---
+<section class="tools" aria-label={label}>
+  <div class="container tools-head"><span class="eyebrow">{label}</span></div>
+  <div class="tools-track">
+    <ul>{tools.map((t) => <li>{t}</li>)}</ul>
+    <ul aria-hidden="true">{tools.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</section>

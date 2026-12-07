@@ -1,0 +1,240 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Demo from '../components/Demo.astro';
+import { routes, ui, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const r = (k: keyof typeof routes) => routes[k][lang];
+
+const d = {
+  fr: {
+    title: 'Automatisation pour sociétés de gestion immobilière',
+    desc: 'Éliminer les tâches manuelles entre votre logiciel de gestion immobilière, vos équipes, vos locataires et vos fournisseurs, sans remplacer vos outils.',
+    eyebrow: 'Gestion immobilière',
+    h1: 'Moins de tâches manuelles entre vos logiciels, vos équipes, vos locataires et vos fournisseurs.',
+    lead: 'AxioPilot aide les sociétés de gestion immobilière à éliminer les tâches manuelles et les ruptures de processus qui restent malgré leurs logiciels. On ne remplace pas Yardi, Buildium, AppFolio ou votre outil actuel : on automatise ce qu’il ne fait pas pour vous.',
+    cta: 'Réserver un appel', cta2: 'Voir l’offre',
+    p1E: 'Problèmes ciblés', p1T: 'Les 10 points qu’on examine avec vous.',
+    p1L: 'Ce sont des hypothèses. Certaines ne s’appliqueront pas à votre société, et votre logiciel en couvre peut-être déjà une partie. L’appel sert justement à le vérifier.',
+    probs: [
+      ['Demandes retranscrites et suivies à la main', 'Reçues par courriel, par téléphone ou par votre propre formulaire web, puis retapées et suivies dans un tableur.'],
+      ['Relances des fournisseurs', 'Pour la soumission, la date d’intervention, la fin des travaux, la facture.'],
+      ['Approbations des propriétaires ou du conseil par courriel', 'Des dépenses qui attendent une réponse dans un fil de courriels.'],
+      ['Rapports aux propriétaires construits à la main', 'À partir de plusieurs sources, chaque mois ou chaque trimestre.'],
+      ['Double saisie', 'Entre le logiciel de gestion, la comptabilité et Excel.'],
+      ['Échéances administratives des fournisseurs', 'Assurances, licences et documents qui expirent.'],
+      ['Coordination des changements de locataires', 'Inspection, travaux, ménage, remise des clés : plusieurs intervenants à synchroniser.'],
+      ['Transferts entre systèmes', 'Entre le logiciel de gestion, le CRM et les outils de communication.'],
+      ['Processus propres à votre société', 'Ce que le logiciel standard ne couvre pas assez bien chez vous.'],
+      ['Avis aux locataires envoyés un par un', 'Souvent déjà couvert par votre logiciel : on vérifie avant de proposer quoi que ce soit.'],
+    ],
+    p2E: 'Exemples de tâches', p2T: 'À quoi ça ressemble, concrètement.',
+    p2L: 'Trois exemples illustratifs. Selon votre logiciel et votre abonnement, une partie peut déjà être automatisée : on vous le dira.',
+    ex: [
+      ['Une demande reçue par courriel', ['Un membre de l’équipe lit le courriel.', 'Il retape les informations dans le logiciel de gestion.', 'Il répond au locataire et prévient le bon gestionnaire.'], ['La demande est lue et créée dans le bon outil.', 'Le bon gestionnaire est prévenu.', 'L’équipe vérifie au lieu de retaper.']],
+      ['Le rapport mensuel au propriétaire', ['Exports depuis deux ou trois outils.', 'Copier-coller dans un tableur.', 'Mise en page, vérification, envoi.'], ['Les données sont rassemblées automatiquement.', 'Le rapport est prêt à relire.', 'L’envoi part après validation.']],
+      ['Le suivi des fournisseurs', ['Un tableur pour les documents et échéances.', 'Des relances écrites une par une.', 'Des oublis quand l’équipe est occupée.'], ['Les échéances sont suivies au même endroit.', 'Les relances partent selon des règles claires.', 'L’équipe voit ce qui bloque.']],
+    ],
+    before: 'Aujourd’hui', after: 'Avec une automatisation',
+    p3E: 'Approche d’intégration', p3T: 'On travaille sur vos outils existants.',
+    p3L: 'Kevin, fondateur d’AxioPilot, construit et automatise des CRM et des flux de travail. On met cette expérience au service de vos outils, sans prétendre avoir une intégration prête à l’emploi avec chaque logiciel immobilier.',
+    can: ['Automatisation de CRM', 'Synchronisation de données entre systèmes', 'Automatisation de tâches et de statuts', 'Flux de travail sur mesure', 'Intégration entre CRM et logiciels métier', 'Avis et relances automatiques', 'Génération de rapports', 'Traitement de formulaires et de courriels', 'Réduction des doubles saisies'],
+    canT: 'Ce qu’on peut faire',
+    checkT: 'Ce qu’on vérifie avant toute proposition',
+    checks: [
+      ['Existence d’une API', 'Et ce qu’elle permet de lire ou d’écrire.'],
+      ['Niveau d’accès disponible', 'Selon votre rôle et votre compte.'],
+      ['Restrictions de l’abonnement', 'Certaines fonctions ne sont offertes que sur certains forfaits.'],
+      ['Voie d’intégration', 'Make, Zapier, n8n ou API directe, selon le cas.'],
+      ['Sécurité et confidentialité', 'Accès minimum, Loi 25, données qui restent chez vous.'],
+      ['Coût et délai', 'Coût des outils tiers, faisabilité et temps de livraison.'],
+    ],
+    checkNote: 'On ne promet jamais une intégration avant cette vérification.',
+    p4E: 'Démonstration illustrative', p4T: 'Un exemple de flux, avec des données fictives.',
+    p5E: 'Processus de travail', p5T: 'Quatre étapes, un interlocuteur.',
+    proc: [['Appel découverte', '30 min, gratuit'], ['Diagnostic et vérification technique', 'Vos outils, vos accès'], ['Sprint de mise en place', 'Prix fixe, délai écrit'], ['Suivi mensuel', 'Surveillance et ajustements']],
+    procMore: 'Détail de la méthode',
+    p6E: 'L’offre', p6T: 'Sprint + Suivi.',
+    p6L: 'Une automatisation livrée et suivie, à prix fixe. Le prix dépend du processus choisi et vous est remis par écrit avant le début.',
+    offer: [
+      ['Étape 1', 'Appel découverte', 'On comprend vos logiciels, votre équipe et les tâches qui reviennent.', ['30 minutes, en visioconférence', 'Vos outils actuels et vos accès', 'Ce qui vaut la peine ou non'], 'Gratuit, sans engagement', false],
+      ['Étape 2', 'Sprint', 'On conçoit, construit et met en service l’automatisation retenue.', ['Vérification technique complète', 'Tests avant mise en service', 'Documentation et formation de l’équipe'], 'Prix fixe, établi par écrit après l’appel', true],
+      ['Étape 3', 'Suivi', 'On surveille, on corrige et on ajuste quand vos processus changent.', ['Surveillance des automatisations', 'Ajustements et petites évolutions', 'Bilan de ce qui a changé'], 'Forfait mensuel, durée précisée dans la proposition', false],
+    ],
+  },
+  en: {
+    title: 'Automation for property management companies',
+    desc: 'Eliminate manual work between your property management software, teams, tenants and vendors, without replacing your tools.',
+    eyebrow: 'Property management',
+    h1: 'Less manual work between your software, teams, tenants and vendors.',
+    lead: 'AxioPilot helps property management companies eliminate the manual tasks and process gaps that remain despite their software. We don’t replace Yardi, Buildium, AppFolio or your current tool: we automate what it doesn’t do for you.',
+    cta: 'Book a call', cta2: 'See the offer',
+    p1E: 'Problems we target', p1T: 'The 10 points we review with you.',
+    p1L: 'These are hypotheses. Some won’t apply to your company, and your software may already cover part of them. The call is there to check.',
+    probs: [
+      ['Requests retyped and tracked by hand', 'Received by email, phone or your own web form, then retyped and tracked in a spreadsheet.'],
+      ['Chasing contractors', 'For the quote, the visit date, job completion, the invoice.'],
+      ['Owner or board approvals by email', 'Expenses waiting for an answer in an email thread.'],
+      ['Owner reports built by hand', 'From several sources, every month or quarter.'],
+      ['Double entry', 'Between property software, accounting and Excel.'],
+      ['Vendor compliance deadlines', 'Insurance, licences and documents that expire.'],
+      ['Unit turnover coordination', 'Inspection, repairs, cleaning, keys: several parties to keep in sync.'],
+      ['Transfers between systems', 'Between property software, CRM and communication tools.'],
+      ['Company-specific workflows', 'What standard software doesn’t cover well enough for you.'],
+      ['Tenant notices sent one by one', 'Often already covered by your software: we check before proposing anything.'],
+    ],
+    p2E: 'Example tasks', p2T: 'What it looks like in practice.',
+    p2L: 'Three illustrative examples. Depending on your software and plan, part of this may already be automated: we’ll tell you.',
+    ex: [
+      ['A request received by email', ['Someone on the team reads the email.', 'They retype the details into the property software.', 'They reply to the tenant and alert the right manager.'], ['The request is read and created in the right tool.', 'The right manager is notified.', 'The team reviews instead of retyping.']],
+      ['The monthly owner report', ['Exports from two or three tools.', 'Copy and paste into a spreadsheet.', 'Formatting, checking, sending.'], ['Data is gathered automatically.', 'The report is ready to review.', 'It goes out after approval.']],
+      ['Vendor follow-up', ['A spreadsheet for documents and deadlines.', 'Reminders written one by one.', 'Things slip when the team is busy.'], ['Deadlines are tracked in one place.', 'Reminders go out on clear rules.', 'The team sees what is blocked.']],
+    ],
+    before: 'Today', after: 'With automation',
+    p3E: 'Integration approach', p3T: 'We work on the tools you already have.',
+    p3L: 'Kevin, AxioPilot’s founder, builds and automates CRMs and workflows. We bring that experience to your tools, without claiming a ready-made integration with every property software.',
+    can: ['CRM automation', 'Data sync between systems', 'Task and status automation', 'Custom workflows', 'CRM to line-of-business software integration', 'Automated notices and reminders', 'Report generation', 'Form and email processing', 'Less double entry'],
+    canT: 'What we can do',
+    checkT: 'What we check before any proposal',
+    checks: [
+      ['Whether an API exists', 'And what it can read or write.'],
+      ['Available access level', 'Based on your role and account.'],
+      ['Plan restrictions', 'Some features only come with certain plans.'],
+      ['Integration route', 'Make, Zapier, n8n or direct API, case by case.'],
+      ['Security and privacy', 'Minimum access, Canadian privacy law, data stays with you.'],
+      ['Cost and timeline', 'Third-party tool costs, feasibility and delivery time.'],
+    ],
+    checkNote: 'We never promise an integration before this check.',
+    p4E: 'Illustrative demo', p4T: 'One example workflow, with fictional data.',
+    p5E: 'How we work', p5T: 'Four steps, one point of contact.',
+    proc: [['Discovery call', '30 min, free'], ['Diagnosis and technical check', 'Your tools, your access'], ['Implementation sprint', 'Fixed price, written timeline'], ['Monthly support', 'Monitoring and adjustments']],
+    procMore: 'Full method',
+    p6E: 'The offer', p6T: 'Sprint + Support.',
+    p6L: 'One automation delivered and supported, at a fixed price. The price depends on the process you pick and is given to you in writing before we start.',
+    offer: [
+      ['Step 1', 'Discovery call', 'We understand your software, your team and the tasks that keep coming back.', ['30 minutes, by video call', 'Your current tools and access', 'What is worth it and what isn’t'], 'Free, no commitment', false],
+      ['Step 2', 'Sprint', 'We design, build and launch the automation you picked.', ['Full technical check', 'Testing before go-live', 'Documentation and team training'], 'Fixed price, set in writing after the call', true],
+      ['Step 3', 'Support', 'We monitor, fix and adjust as your processes change.', ['Automation monitoring', 'Adjustments and small changes', 'Review of what changed'], 'Monthly plan, term set in the proposal', false],
+    ],
+  },
+}[lang];
+
+const svc = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: d.title,
+  description: d.desc,
+  provider: { '@type': 'Organization', name: 'AxioPilot' },
+  areaServed: { '@type': 'Country', name: 'Canada' },
+  audience: { '@type': 'BusinessAudience', name: lang === 'fr' ? 'Sociétés de gestion immobilière' : 'Property management companies' },
+};
+---
+<Base lang={lang} page="pm" title={d.title} description={d.desc} jsonLd={svc}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">{d.eyebrow}</div>
+      <h1 class="h1" style="margin-top:22px;max-width:20ch">{d.h1}</h1>
+      <p class="lead">{d.lead}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href={r('book')}>{d.cta} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="#offre">{d.cta2}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="p1">
+    <div class="container">
+      <div class="section-head split">
+        <div><div class="eyebrow"><span class="n">01</span> {d.p1E}</div><h2 id="p1" class="h2" style="margin-top:18px">{d.p1T}</h2></div>
+        <p class="lead">{d.p1L}</p>
+      </div>
+      <ol class="qlist">
+        {d.probs.map(([t, q], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><div><b>{t}</b><span>{q}</span></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="p2">
+    <div class="container">
+      <div class="section-head split">
+        <div><div class="eyebrow"><span class="n">02</span> {d.p2E}</div><h2 id="p2" class="h2" style="margin-top:18px">{d.p2T}</h2></div>
+        <p class="lead">{d.p2L}</p>
+      </div>
+      <div class="grid" style="gap:28px">
+        {d.ex.map(([t, b, a]) => (
+          <div>
+            <h3 style="margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">{t} <span class="tag tag-ill">{ui[lang].illustrative}</span></h3>
+            <div class="compare">
+              <div><h3><span class="tag tag-manual">{d.before}</span></h3><ul>{(b as string[]).map((x) => <li>{x}</li>)}</ul></div>
+              <div><h3><span class="tag tag-auto">{d.after}</span></h3><ul>{(a as string[]).map((x) => <li>{x}</li>)}</ul></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="p3">
+    <div class="container">
+      <div class="section-head split">
+        <div><div class="eyebrow"><span class="n">03</span> {d.p3E}</div><h2 id="p3" class="h2" style="margin-top:18px">{d.p3T}</h2></div>
+        <p class="lead">{d.p3L}</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <h3 style="margin-bottom:14px">{d.canT}</h3>
+          <ul class="facts">{d.can.map((c) => <li style="grid-template-columns:1fr">{c}</li>)}</ul>
+        </div>
+        <div>
+          <h3 style="margin-bottom:18px">{d.checkT}</h3>
+          <ul class="rules" style="grid-template-columns:1fr 1fr">{d.checks.map(([b, s]) => <li><div><b>{b}</b><span>{s}</span></div></li>)}</ul>
+          <p class="card" style="margin-top:24px;flex-direction:row;align-items:center;color:var(--fg);font-weight:600">{d.checkNote}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="p4">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow"><span class="n">04</span> {d.p4E}</div>
+        <h2 id="p4" class="h2">{d.p4T}</h2>
+      </div>
+      <Demo lang={lang} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="p5">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow"><span class="n">05</span> {d.p5E}</div>
+        <h2 id="p5" class="h2">{d.p5T}</h2>
+      </div>
+      <div class="grid g4">
+        {d.proc.map(([t, s], i) => <div class="card"><span class="k">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{s}</p></div>)}
+      </div>
+      <p style="margin-top:28px"><a class="link" href={r('how')}>{d.procMore} →</a></p>
+    </div>
+  </section>
+
+  <section class="section band" id="offre" aria-labelledby="p6">
+    <div class="container">
+      <div class="section-head split">
+        <div><div class="eyebrow"><span class="n">06</span> {d.p6E}</div><h2 id="p6" class="h2" style="margin-top:18px">{d.p6T}</h2></div>
+        <p class="lead">{d.p6L}</p>
+      </div>
+      <div class="offer">
+        {d.offer.map(([k, t, p, items, price, feat]) => (
+          <div class={feat ? 'feat' : undefined}>
+            <span class="k">{k}</span><h3>{t}</h3><p>{p}</p>
+            <ul>{(items as string[]).map((x) => <li>{x}</li>)}</ul>
+            <p class="price">{price}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
