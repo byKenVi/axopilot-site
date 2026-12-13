@@ -40,8 +40,8 @@ vérifier qu'aucun article publié ne vise déjà le même mot-clé.
 
 | # | Statut | Mot-clé principal | Angle / promesse de l'article | Liens internes à faire |
 |---|---|---|---|---|
-| 25 | à écrire | avis de modification du bail | Calendrier et délais légaux (Québec) pour les avis de renouvellement, et comment ne rater aucun envoi sur 200 logements (sources TAL ; utile dès janvier) | |
-| 26 | à écrire | suivi des entrepreneurs gestion immobilière | Relancer les entrepreneurs sans courir après : registre unique, statuts, relances, photo de fin de travaux | avis de modification du bail |
+| 25 | publié 2026-12-15 (avis-modification-bail) | avis de modification du bail | Calendrier et délais légaux (Québec) pour les avis de renouvellement, et comment ne rater aucun envoi sur 200 logements (sources TAL ; utile dès janvier) | |
+| 26 | publié 2026-12-17 (suivi-entrepreneurs-gestion-immobiliere) | suivi des entrepreneurs gestion immobilière | Relancer les entrepreneurs sans courir après : registre unique, statuts, relances, photo de fin de travaux | avis de modification du bail |
 | 27 | à écrire | relevé 31 | Produire les RL-31 sans ressaisie : quoi transmettre, date limite, où sont les données (sources Revenu Québec) | avis de modification du bail |
 | 28 | à écrire | rapport mensuel propriétaire | Le rapport aux propriétaires (ou au CA de copropriété) que vous ne montez plus à la main : contenu, sources, envoi | suivi des entrepreneurs |
 | 29 | à écrire | approbation des dépenses propriétaire | Faire approuver une soumission d'entrepreneur par le propriétaire ou le CA sans 6 courriels | suivi des entrepreneurs, rapport propriétaire |
