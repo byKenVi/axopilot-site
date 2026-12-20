@@ -137,7 +137,7 @@ Ces deux vérifications se prêtent bien au registre : une colonne « licence v�
 
 *Exemple fictif, à refaire avec vos chiffres : (60 × 2 × 6 min) + (20 × 5 min) = 820 minutes, contre (60 × 0,5 × 6 min) + (5 × 5 min) = 205 minutes.*
 
-Le gain de temps n'est pas le seul. Le registre montre aussi quels entrepreneurs acceptent vite, lesquels oublient les photos, et quels immeubles reviennent sans cesse. Ce sont les données dont vous aurez besoin pour le rapport aux propriétaires.
+Le gain de temps n'est pas le seul. Le registre montre aussi quels entrepreneurs acceptent vite, lesquels oublient les photos, et quels immeubles reviennent sans cesse. Ce sont les données dont vous aurez besoin pour le [rapport mensuel au propriétaire](/blogue/rapport-mensuel-proprietaire/).
 
 ## La checklist du suivi des entrepreneurs
 

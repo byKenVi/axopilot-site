@@ -109,7 +109,7 @@ Le chiffre exact compte moins que sa forme : un pic de travail administratif au 
 
 ### 1. Partir de votre logiciel, pas d'une liste refaite à la main
 
-La date de fin de chaque bail est déjà dans votre logiciel de gestion. Plusieurs logiciels ont même une fonction de renouvellement : [Buildium](https://www.buildium.com/blog/new-feature-announcement-lease-renewals/), par exemple, en a annoncé une. Commencez par vérifier ce que fait le vôtre : calcule-t-il les fenêtres québécoises, produit-il l'avis en français avec le texte de l'annexe I, enregistre-t-il la date de réception et la réponse ? Ce qu'il fait déjà, utilisez-le. Ce qu'il ne fait pas, c'est ce qu'il faut organiser autour.
+La date de fin de chaque bail est déjà dans votre logiciel de gestion. Plusieurs logiciels ont même une fonction de renouvellement : [Buildium](https://www.buildium.com/blog/new-feature-announcement-lease-renewals/), par exemple, en a annoncé une. Commencez par vérifier ce que fait le vôtre : calcule-t-il les fenêtres québécoises, produit-il l'avis en français avec le texte de l'annexe I, enregistre-t-il la date de réception et la réponse ? Ce qu'il fait déjà, utilisez-le. Ce qu'il ne fait pas, c'est ce qu'il faut organiser autour. Le même export de baux sert d'ailleurs en janvier pour le [relevé 31](/blogue/releve-31/), à remettre aux locataires avant le 28 février.
 
 ### 2. Un registre unique des avis
 
