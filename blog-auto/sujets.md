@@ -44,8 +44,8 @@ vérifier qu'aucun article publié ne vise déjà le même mot-clé.
 | 26 | publié 2026-12-17 (suivi-entrepreneurs-gestion-immobiliere) | suivi des entrepreneurs gestion immobilière | Relancer les entrepreneurs sans courir après : registre unique, statuts, relances, photo de fin de travaux | avis de modification du bail |
 | 27 | publié 2026-12-22 (releve-31) | relevé 31 | Produire les RL-31 sans ressaisie : quoi transmettre, date limite, où sont les données (sources Revenu Québec) | avis de modification du bail |
 | 28 | publié 2026-12-24 (rapport-mensuel-proprietaire) | rapport mensuel propriétaire | Le rapport aux propriétaires (ou au CA de copropriété) que vous ne montez plus à la main : contenu, sources, envoi | suivi des entrepreneurs |
-| 29 | à écrire | approbation des dépenses propriétaire | Faire approuver une soumission d'entrepreneur par le propriétaire ou le CA sans 6 courriels | suivi des entrepreneurs, rapport propriétaire |
-| 30 | à écrire | licence rbq entrepreneur | Vérifier licences RBQ et assurances des entrepreneurs, et suivre les dates d'expiration (sources RBQ) | suivi des entrepreneurs |
+| 29 | publié 2026-12-29 (approbation-depenses-proprietaire) | approbation des dépenses propriétaire | Faire approuver une soumission d'entrepreneur par le propriétaire ou le CA sans 6 courriels | suivi des entrepreneurs, rapport propriétaire |
+| 30 | publié 2026-12-31 (licence-rbq-entrepreneur) | licence rbq entrepreneur | Vérifier licences RBQ et assurances des entrepreneurs, et suivre les dates d'expiration (sources RBQ) | suivi des entrepreneurs |
 | 31 | à écrire | avis aux locataires travaux | Prévenir les locataires d'une coupure d'eau ou de travaux : délais légaux, modèles d'avis, envoi groupé | avis de modification du bail |
 | 32 | à écrire | double saisie gestion immobilière | Où la même information est tapée 2 ou 3 fois (logiciel, comptabilité, tableur) et comment l'éviter | rapport propriétaire |
 | 33 | à écrire | roulement de logement | Checklist de relocation entre deux locataires : clés, inspection, travaux, annonce, sans rien oublier | suivi des entrepreneurs, avis aux locataires |

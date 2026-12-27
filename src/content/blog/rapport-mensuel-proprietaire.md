@@ -56,7 +56,7 @@ Si vos propriétaires se contentent du relevé financier, le problème est régl
 | Échéances à venir | Renouvellements, inspections, assurances, licences | Agendas, tableurs |
 | Commentaire du gestionnaire | Trois à cinq phrases sur le mois | Le gestionnaire |
 
-Une page suffit. Le relevé financier complet peut être joint en annexe : le propriétaire lit d'abord le résumé, et va dans le détail seulement s'il en a besoin.
+Une page suffit. Le relevé financier complet peut être joint en annexe : le propriétaire lit d'abord le résumé, et va dans le détail seulement s'il en a besoin. La section « Dépenses à approuver » se vide beaucoup plus vite quand chaque demande part complète, avec une date limite : voyez notre méthode pour l'[approbation des dépenses par le propriétaire](/blogue/approbation-depenses-proprietaire/).
 
 ## Où le rapport se monte encore à la main
 
